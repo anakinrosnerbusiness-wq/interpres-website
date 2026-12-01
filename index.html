@@ -1254,10 +1254,10 @@ window.IP={T,C,MAT,garden,site,exploded,projectScene,icon,live,snap,board,modern
   $$('[data-role]').forEach(a=>a.addEventListener('click',()=>setRole(a.dataset.role)));
   $$('[data-topic]').forEach(a=>a.addEventListener('click',()=>setRole('anleger')));
   // ---- Anbindung: Formular -> Webhook (Make) -> GoHighLevel + Retell AI Anruf ----
-  const WEBHOOK_URL=''; // hier die Make-Webhook-URL eintragen
+  const WEBHOOK_URL='https://hook.eu1.make.com/z2m1t3xabvmc5m3223d05bouaven5y4n'; // Make: Website Rückruf-Anfragen verarbeiten
   f.onsubmit=async e=>{e.preventDefault();if(!f.checkValidity()){f.reportValidity();return}
     const data={name:$('#n').value.trim(),telefon:$('#ph').value.trim(),rolle:(f.querySelector('input[name=role]:checked')||{}).value||'',projekt:(location.hash.startsWith('#projekt-')?location.hash.slice(9):'smart-living'),quelle:'website',einwilligung_anruf:true,zeit:new Date().toISOString()};
-    if(WEBHOOK_URL){try{await fetch(WEBHOOK_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})}catch(err){}}
+    if(WEBHOOK_URL){try{await fetch(WEBHOOK_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams(Object.entries(data).map(([k,v])=>[k,String(v)]))})}catch(err){}}
     f.classList.add('sent')};
 
   // statement words
