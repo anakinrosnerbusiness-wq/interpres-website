@@ -747,7 +747,7 @@ footer{margin-top:0}
         <div><span>Zur Universität</span><strong><span class="count" data-to="8">8</span> Min.</strong></div>
       </div>
       <div class="sl-actions">
-        <a class="btn btn-ink" href="#kontakt" data-topic="1">Exposé anfordern <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-ink" href="#kontakt" data-topic="Smart Living – Exposé angefordert">Exposé anfordern <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a class="sl-more" href="#kontakt" data-book="1">Termin vereinbaren <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
     </div>
@@ -1252,11 +1252,11 @@ window.IP={T,C,MAT,garden,site,exploded,projectScene,icon,live,snap,board,modern
   $$('a',m).forEach(a=>a.addEventListener('click',()=>{m.classList.remove('open');b.setAttribute('aria-expanded',false)}));
   const f=$('#cf');const setRole=v=>{const r=f.querySelector(`input[value="${v}"]`);if(r)r.checked=true};
   $$('[data-role]').forEach(a=>a.addEventListener('click',()=>setRole(a.dataset.role)));
-  $$('[data-topic]').forEach(a=>a.addEventListener('click',()=>setRole('anleger')));
+  $$('[data-topic]').forEach(a=>a.addEventListener('click',()=>{setRole('anleger');window.__lastTopic=a.dataset.topic||''}));
   // ---- Anbindung: Formular -> Webhook (Make) -> GoHighLevel + Retell AI Anruf ----
   const WEBHOOK_URL='https://hook.eu1.make.com/z2m1t3xabvmc5m3223d05bouaven5y4n'; // Make: Website Rückruf-Anfragen verarbeiten
   f.onsubmit=async e=>{e.preventDefault();if(!f.checkValidity()){f.reportValidity();return}
-    const data={name:$('#n').value.trim(),telefon:$('#ph').value.trim(),rolle:(f.querySelector('input[name=role]:checked')||{}).value||'',projekt:(location.hash.startsWith('#projekt-')?location.hash.slice(9):'smart-living'),quelle:'website',einwilligung_anruf:true,zeit:new Date().toISOString()};
+    const data={name:$('#n').value.trim(),telefon:$('#ph').value.trim(),rolle:(f.querySelector('input[name=role]:checked')||{}).value||'',projekt:(window.__lastTopic||(location.hash.startsWith('#projekt-')?location.hash.slice(9):'')),quelle:'website',einwilligung_anruf:true,zeit:new Date().toISOString()};
     if(WEBHOOK_URL){try{await fetch(WEBHOOK_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams(Object.entries(data).map(([k,v])=>[k,String(v)]))})}catch(err){}}
     f.classList.add('sent')};
 
