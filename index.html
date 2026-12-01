@@ -87,8 +87,6 @@ header.hide{transform:translateY(-100%)}
 .h-chips i{width:7px;height:7px;border-radius:50%;background:var(--navy)}
 .h-chips span:first-child i{background:var(--brick)}
 .h-cap{position:absolute;right:32px;top:28px;font-size:13px;color:var(--muted);z-index:2;letter-spacing:.01em}
-.st-hint{margin-top:44px;transition:opacity .5s}
-@media (max-width:1080px){.st-hint{display:none}}
 [class*="split-line-mask"]{padding-bottom:.2em;margin-bottom:-.2em;padding-top:.06em;margin-top:-.06em}
 .scroll-hint{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted)}
 .scroll-hint i{width:1px;height:36px;background:var(--line);position:relative;overflow:hidden}
@@ -725,7 +723,6 @@ footer{margin-top:0}
         <div class="st-item"><b>04</b><h3>Übergeben.</h3><p>Möbliert und bezugsfertig. Wir bleiben erreichbar.</p></div>
       </div>
       <div class="st-dots"><i><span></span></i><i><span></span></i><i><span></span></i><i><span></span></i></div>
-      <div class="st-hint scroll-hint" id="stHint"><i></i>Weiter scrollen</div>
     </div>
     <div class="story-art grain" id="storyArt"><canvas id="storyCv" aria-label="Animation: Grundstück prüfen, planen, bauen, übergeben"></canvas>
       <div class="sa-tags"><span class="sa-t">Lage, Baurecht, Zahlen</span><span class="sa-t">Planung mit festen Partnern</span><span class="sa-t">Massivbau, laufend kontrolliert</span><span class="sa-t">Übergabe, möbliert und vermietbar</span></div>
@@ -1386,10 +1383,10 @@ window.IP={T,C,MAT,garden,site,exploded,projectScene,icon,live,snap,board,modern
       sr.el=L(L(L(L(68,60,s1),46,io(s2)),36,io(s3)),31,io(s4));storyBaseAz=L(L(L(L(-8,0,s1),22,io(s2)),36,io(s3)),50,io(s4));sr.az=storyBaseAz;sr.zoom=L(L(.92,1.0,io(s2)),.86,io(s4));sr.ty=1.4;
       const ti=p<B[1]?0:p<B[2]?1:p<B[3]?2:3;tags.forEach((g,i)=>{const on=i===ti;if(g._on!==on){g._on=on;gsap.to(g,{opacity:on?1:0,y:on?0:8,duration:.5,ease:'power2.out',overwrite:true})}});
     }
-    const P={p:0};S.fromTo(P,{p:0},{p:1,duration:D,ease:'none',onUpdate:()=>{storyAt(P.p);const h=$('#stHint');if(h)h.style.opacity=P.p>.9?0:1}},0);storyAt(0);
+    const P={p:0};S.fromTo(P,{p:0},{p:1,duration:D,ease:'none',onUpdate:()=>storyAt(P.p)},0);storyAt(0);
     {let spin=0,k=0,last=0;SM.setTick(t=>{const dt=last?Math.min(.05,t-last):0;last=t;const want=P.p>.96?1:0;k+=(want-k)*.03;spin+=dt*6*k;sr.az=storyBaseAz+spin*k;if(k<.002)spin=0});}
     const mm=gsap.matchMedia();
-    mm.add('(min-width:1081px)',()=>{ScrollTrigger.create({trigger:'#story',start:'top top',end:'+=320%',pin:'.story-inner',scrub:1.2,animation:S})});
+    mm.add('(min-width:1081px)',()=>{S.pause(0);ScrollTrigger.create({trigger:'.story-art',start:'top 65%',once:true,onEnter:()=>S.timeScale(.55).play(0)})});
     mm.add('(max-width:1080px)',()=>{gsap.set(items,{opacity:1,y:0});S.remove(items);S.pause(0);ScrollTrigger.create({trigger:'.story-art',start:'top 70%',once:true,onEnter:()=>S.timeScale(.8).play(0)})});
 
     // numbers
