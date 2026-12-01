@@ -366,6 +366,10 @@ form{background:var(--paper);border-radius:32px;padding:48px}
 .roles input:checked+span{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .roles input:focus-visible+span{outline:2px solid var(--navy-2);outline-offset:2px}
 .f{position:relative;margin-bottom:18px}
+.f textarea{width:100%;font:inherit;font-size:18px;line-height:1.5;padding:28px 18px 12px;border:1px solid var(--line);border-radius:16px;background:var(--bg);color:var(--ink);resize:vertical;min-height:104px;transition:border-color .3s,box-shadow .3s;display:block}
+.f textarea:focus{outline:none;border-color:var(--ink-2);box-shadow:0 0 0 4px rgba(24,34,59,.07)}
+.f textarea:focus+label,.f textarea:not(:placeholder-shown)+label{top:8px;font-size:12.5px}
+
 .f input{width:100%;font:inherit;font-size:18px;padding:26px 18px 10px;border:1px solid var(--line);border-radius:16px;background:var(--bg);color:var(--ink);transition:border-color .3s,box-shadow .3s}
 .f label{position:absolute;left:19px;top:18px;font-size:17px;color:var(--muted);pointer-events:none;transition:all .3s cubic-bezier(.2,.8,.2,1)}
 .f input:focus,.f input:not(:placeholder-shown){outline:none}
@@ -857,6 +861,8 @@ footer{margin-top:0}
         </div>
         <div class="f"><input id="n" placeholder=" " autocomplete="name" required><label for="n">Name</label></div>
         <div class="f"><input id="ph" type="tel" placeholder=" " autocomplete="tel" inputmode="tel" required><label for="ph">Telefon</label></div>
+        <div class="f"><input id="em" type="email" placeholder=" " autocomplete="email" inputmode="email"><label for="em">E-Mail (optional)</label></div>
+        <div class="f"><textarea id="msg" placeholder=" " rows="3" maxlength="1000"></textarea><label for="msg">Ihr Anliegen (optional)</label></div>
         <label class="consent"><input type="checkbox" required>Ich bin einverstanden, dass Interpres mich zu meiner Anfrage anruft, auch über den digitalen Telefonassistenten. Hinweise in der Datenschutzerklärung.</label>
         <button class="btn btn-ink" type="submit">Rückruf anfordern <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
         <p class="fnote">Sie erhalten in wenigen Minuten einen Anruf. Zuerst meldet sich unser digitaler Assistent, auf Wunsch verbindet er direkt mit Marco Abel oder Lars.</p>
@@ -1256,7 +1262,7 @@ window.IP={T,C,MAT,garden,site,exploded,projectScene,icon,live,snap,board,modern
   // ---- Anbindung: Formular -> Webhook (Make) -> GoHighLevel + Retell AI Anruf ----
   const WEBHOOK_URL='https://hook.eu1.make.com/z2m1t3xabvmc5m3223d05bouaven5y4n'; // Make: Website Rückruf-Anfragen verarbeiten
   f.onsubmit=async e=>{e.preventDefault();if(!f.checkValidity()){f.reportValidity();return}
-    const data={name:$('#n').value.trim(),telefon:$('#ph').value.trim(),rolle:(f.querySelector('input[name=role]:checked')||{}).value||'',projekt:(window.__lastTopic||(location.hash.startsWith('#projekt-')?location.hash.slice(9):'')),quelle:'website',einwilligung_anruf:true,zeit:new Date().toISOString()};
+    const data={name:$('#n').value.trim(),telefon:$('#ph').value.trim(),email:$('#em').value.trim(),nachricht:$('#msg').value.trim(),rolle:(f.querySelector('input[name=role]:checked')||{}).value||'',projekt:(window.__lastTopic||(location.hash.startsWith('#projekt-')?location.hash.slice(9):'')),quelle:'website',einwilligung_anruf:true,zeit:new Date().toISOString()};
     if(WEBHOOK_URL){try{await fetch(WEBHOOK_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams(Object.entries(data).map(([k,v])=>[k,String(v)]))})}catch(err){}}
     f.classList.add('sent')};
 
