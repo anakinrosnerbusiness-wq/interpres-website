@@ -1098,8 +1098,8 @@ function site({built=false,lit=0}={}){
   const gate=mesh(bx(3.4,.7,.1),MAT.rail,[-16.4,0,1.2],{edge:false});gate.rotation.y=Math.PI/2;extra.add(gate);
   const sauna=mesh(new T.CylinderGeometry(.7,.7,2,24).rotateZ(Math.PI/2),MAT.wood,[9,.7,-10.4]);extra.add(sauna);
   extra.add(mesh(new T.CylinderGeometry(.75,.75,.55,28).translate(0,.27,0),MAT.wood,[11.6,0,-10.2]));extra.add(mesh(new T.CylinderGeometry(.62,.62,.05,28),MAT.water,[11.6,.5,-10.2],{edge:false}));
-  const court=new T.LineSegments(new T.EdgesGeometry(new T.PlaneGeometry(5,2.6).rotateX(-Math.PI/2)),new T.LineBasicMaterial({color:C.brick}));court.position.set(-6,.07,-10.3);extra.add(court);
-  extra.add(mesh(bx(5,.04,2.6),MAT.wood,[-6,0,-10.3],{edge:false,cast:false}));extra.add(mesh(bx(.04,.7,2.8),MAT.rail,[-6,0,-10.3],{edge:false}));
+  const court=new T.LineSegments(new T.EdgesGeometry(new T.PlaneGeometry(5,2.6).rotateX(-Math.PI/2)),new T.LineBasicMaterial({color:C.brick}));court.position.set(-6,.09,-10.3);extra.add(court);
+  extra.add(mesh(bx(5,.04,2.6),MAT.wood,[-6,.025,-10.3],{edge:false,cast:false}));extra.add(mesh(bx(.04,.7,2.8),MAT.rail,[-6,0,-10.3],{edge:false}));
   [[-1.2,-10.6],[.2,-10.6],[1.6,-10.6]].forEach(([x,z])=>extra.add(mesh(bx(.5,.2,1.2),MAT.white,[x,.05,z])));
   extra.children.forEach(c=>{c.userData.s=c.scale.clone()});
   const trees=[];const tp=[[-14,-10],[-12.6,-11.4],[-2.8,-11.6],[3,-11.4],[5.2,-10.6],[14,-10.8],[15.2,-9],[-15.2,9.8],[-11.4,10.8],[-3.8,10.6],[3.8,10.6],[11.4,10.8],[15,10],[-7.6,3.4],[7.6,3.4],[0,3.4],[-15.5,-4],[15.6,4.8],[-7.6,-1],[7.6,-1]];
