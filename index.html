@@ -665,6 +665,27 @@ footer{margin-top:0}
   .st-dots{display:flex!important;margin-top:18px}
   .st-item h3{font-size:44px}.st-item p{font-size:17px}
 }
+
+.slp{margin-top:18px;background:var(--navy);color:var(--bg);border-radius:32px;padding:46px 52px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:64px}
+.smart .slp .sl-facts{display:grid;grid-template-columns:1fr 1fr;gap:0;border:0;margin:0;align-self:center}
+.smart .slp .sl-facts>div{padding:24px 28px 24px 0;border:0;border-top:1px solid rgba(250,248,243,.16)}
+.smart .slp .sl-facts>div:nth-child(-n+2){border-top:0;padding-top:4px}
+.smart .slp .sl-facts>div:nth-child(even){padding-left:32px;border-left:1px solid rgba(250,248,243,.16)}
+.smart .slp .sl-facts>div::before{display:none}
+.smart .slp .sl-facts>div>span{display:block;font-size:13.5px;color:rgba(250,248,243,.6);margin:0;white-space:nowrap}
+.smart .slp .sl-facts strong{display:block;margin-top:10px;font-family:var(--serif);font-weight:400;font-size:clamp(30px,3vw,46px);line-height:1;letter-spacing:-.02em;color:var(--bg);white-space:nowrap}
+.slp-side{display:flex;flex-direction:column;justify-content:space-between;gap:30px}
+.slp-tags{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.slp-tags li{height:32px;display:inline-flex;align-items:center;padding:0 14px;border-radius:999px;border:1px solid rgba(250,248,243,.22);font-size:13.5px;color:rgba(250,248,243,.85)}
+.slp-btns{display:flex;flex-direction:column}
+.slp-main{justify-content:space-between;margin-bottom:10px}
+.slp-link{display:flex;justify-content:space-between;align-items:center;width:100%;padding:16px 4px;border:0;border-top:1px solid rgba(250,248,243,.16);background:none;color:var(--bg);font:500 15.5px var(--sans);cursor:pointer;text-align:left;transition:padding .3s}
+.slp-link:hover{padding-left:10px}
+.slp-link .arr,.slp-main .arr{width:16px;height:16px}
+@media (max-width:1000px){.slp{grid-template-columns:1fr;gap:36px;padding:38px 36px}}
+@media (max-width:760px){.slp{border-radius:22px;padding:28px 22px;margin-top:12px}
+.smart .slp .sl-facts>div{padding:18px 12px 18px 0}.smart .slp .sl-facts>div:nth-child(even){padding-left:16px}
+.smart .slp .sl-facts strong{font-size:26px}.smart .slp .sl-facts>div>span{font-size:12px}}
 </style>
 </head>
 <body>
@@ -769,16 +790,20 @@ footer{margin-top:0}
   <div class="wrap">
     <div class="sl-head"><div><div class="label">Aktuelles Projekt · Magdeburg</div><h2 class="big js-split">Smart Living</h2></div><p class="sl-p">64 vollmöblierte Apartments in acht Stadthäusern, nah an Universität und Innenstadt.</p></div>
     <figure class="sl-img img-reveal" id="smartPanel"><img src="https://www.dropbox.com/scl/fo/l4m4ab4prbjlbfyam8bc3/ACh6tpFt9F7QpGQZLlz264E/visus/Bild%20smart%20living.PNG?rlkey=n31ph4hwipg71doene3diaxlx&raw=1" alt="Visualisierung Smart Living Magdeburg" loading="lazy"><figcaption>Unverbindliche Visualisierung</figcaption></figure>
-    <div class="sl-row">
+    <div class="slp">
       <div class="sl-facts">
         <div><span>Kaufpreis inkl. Möbel</span><strong>ab <span class="count" data-to="130900" data-fmt="1">130.900</span> €</strong></div>
         <div><span>Wohnfläche</span><strong><span class="count" data-to="22">22</span>–<span class="count" data-to="43">43</span> m²</strong></div>
-        <div><span>Standard</span><strong>KfW <span class="count" data-to="40">40</span></strong></div>
+        <div><span>Energiestandard</span><strong>KfW <span class="count" data-to="40">40</span></strong></div>
         <div><span>Zur Universität</span><strong><span class="count" data-to="8">8</span> Min.</strong></div>
       </div>
-      <div class="sl-actions">
-        <a class="btn btn-ink" href="#kontakt" data-topic="Smart Living – Exposé angefordert">Exposé anfordern <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="sl-more" href="#kontakt" data-book="1">Termin vereinbaren <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <div class="slp-side">
+        <ul class="slp-tags"><li>64 Apartments</li><li>8 Stadthäuser</li><li>Vollmöbliert</li><li>Private Gartenanlage</li></ul>
+        <div class="slp-btns">
+          <a class="btn btn-light slp-main" href="expose-smart-living.pdf" target="_blank" rel="noopener">Exposé ansehen <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <button type="button" class="slp-link" id="slOpen">Projekt im Detail <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          <a class="slp-link" href="#kontakt" data-book="1">Termin vereinbaren <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
       </div>
     </div>
   </div>
@@ -1358,7 +1383,7 @@ window.IP={T,C,MAT,garden,site,exploded,projectScene,icon,live,snap,board,modern
     if(window.gsap&&!reduce)gsap.to(pd,{clipPath:'inset(0% 0% 100% 0%)',duration:.9,ease:'expo.inOut',onComplete:done});else done();};
   watch();
   grid.addEventListener('click',e=>{const c=e.target.closest('.pc');if(c)openP(+c.dataset.i)});
-  $('#smartPanel').addEventListener('click',()=>{const i=PROJ.findIndex(p=>p.id==='smart-living');if(i>=0)openP(i)});
+  {const o=()=>{const i=PROJ.findIndex(p=>p.id==='smart-living');if(i>=0)openP(i)};$('#smartPanel').addEventListener('click',o);$('#slOpen').addEventListener('click',o);}
   $('#pdClose').onclick=closeP;
   addEventListener('keydown',e=>{if(e.key==='Escape'&&!pd.hidden)closeP()});
   $('#pdNext').onclick=()=>{const n=(cur+1)%PROJ.length;if(window.gsap&&!reduce){gsap.to(pds,{opacity:0,duration:.4,onComplete:()=>{fill(n);gsap.to(pds,{opacity:1,duration:.5});gsap.fromTo('#pdHero',{scale:1.2},{scale:1,duration:1.6,ease:'expo.out'});gsap.fromTo('.pd-hero-txt > *',{y:40,opacity:0},{y:0,opacity:1,duration:1.1,ease:'expo.out',stagger:.07})}})}else fill(n);history.replaceState(null,'','#projekt-'+PROJ[n].id)};
