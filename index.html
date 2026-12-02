@@ -643,6 +643,28 @@ footer{margin-top:0}
   .big,.proj-head h2,.contact h2{font-size:clamp(36px,10.5vw,60px);hyphens:auto;-webkit-hyphens:auto}
   .hero h1{font-size:clamp(46px,13vw,80px)}
 }
+
+.pmore{display:flex;justify-content:center;margin-top:56px}.pmore[hidden]{display:none}
+.pmore button{display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 28px;border-radius:999px;border:1px solid var(--ink);background:transparent;color:var(--ink);font:500 16px var(--sans);cursor:pointer;transition:background .3s,color .3s}
+.pmore button:hover{background:var(--ink);color:var(--bg)}.pmore sup{font-size:11px;opacity:.6}
+@media (max-width:760px){.pmore{margin-top:36px}.pmore button{width:100%;justify-content:center}}
+@media (max-width:760px){
+  .hero-ph{height:auto!important;min-height:0!important;display:flex;flex-direction:column}
+  .hero-ph img{position:relative!important;inset:auto!important;width:100%!important;height:auto!important;aspect-ratio:2/1;object-fit:cover;object-position:50% 45%!important;transform:none!important}
+  .hero-ph::after{display:none}
+  .hero-ov{position:relative!important;padding:26px 22px 28px!important;transform:none!important;opacity:1!important}
+  .hero h1{font-size:clamp(40px,11.5vw,64px)!important}
+  .vid-box{aspect-ratio:16/9!important}.vid-box video{object-fit:contain!important}
+  .vid-play span{width:52px!important;height:52px!important}.vid-play{left:14px!important;bottom:14px!important;font-size:14px!important}
+}
+@media (max-width:1080px){
+  .story-inner{padding:90px 0!important;gap:30px!important}
+  .story-art{order:-1;aspect-ratio:1/.9}
+  .st-stage{height:170px!important}
+  .st-item{position:absolute!important;margin:0!important}
+  .st-dots{display:flex!important;margin-top:18px}
+  .st-item h3{font-size:44px}.st-item p{font-size:17px}
+}
 </style>
 </head>
 <body>
@@ -775,6 +797,7 @@ footer{margin-top:0}
       </div>
     </div>
     <div class="pgrid" id="pgrid"></div>
+    <div class="pmore"><button type="button" id="pMore"></button></div>
   </div>
 </section>
 
@@ -1312,7 +1335,12 @@ window.IP={T,C,MAT,garden,site,exploded,projectScene,icon,live,snap,board,modern
   const grid=$('#pgrid');
   const go='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg>';
   grid.innerHTML=PROJ.map((p,i)=>`<button class="pc" data-i="${i}" data-r="${p.r}" aria-label="${p.n} ansehen"><div class="im">${p.thumb==='3D'?`<img data-proj="${p.id}" alt="${p.n}, Illustration">`:`<img src="${p.thumb}" alt="${p.n}" loading="lazy" onerror="this.style.opacity=0">`}${p.status?`<span class="st">${p.status}</span>`:''}<span class="go">${go}</span></div><div class="meta"><h3>${p.n}</h3><span class="ty">${p.typ}</span></div><div class="ci">${p.city}</div></button>`).join('');
-  $$('.filter').forEach(x=>x.onclick=()=>{$$('.filter').forEach(y=>y.setAttribute('aria-pressed',y===x));let n=0;$$('.pc',grid).forEach(c=>{const h=x.dataset.f!=='all'&&c.dataset.r!==x.dataset.f;c.classList.toggle('hide',h);if(!h)n++});if(window.gsap&&!reduce)gsap.fromTo($$('.pc:not(.hide)',grid),{y:30,opacity:0},{y:0,opacity:1,duration:.9,ease:'expo.out',stagger:.04});if(window.ScrollTrigger)ScrollTrigger.refresh()});
+  let pf='all',pOpen=false;const PLIM=6,pMore=$('#pMore');
+  const pApply=(anim)=>{let n=0;const shown=[];$$('.pc',grid).forEach(c=>{const m=pf==='all'||c.dataset.r===pf;const h=!m||(!pOpen&&n>=PLIM);if(m)n++;const was=c.classList.contains('hide');c.classList.toggle('hide',h);if(!h&&(anim==='all'||was))shown.push(c)});
+    pMore.parentNode.hidden=n<=PLIM;pMore.innerHTML=pOpen?'Weniger anzeigen':`Alle ${n} Projekte anzeigen <sup>+${n-PLIM}</sup>`;
+    if(anim&&shown.length&&window.gsap&&!reduce)gsap.fromTo(shown,{y:30,opacity:0},{y:0,opacity:1,duration:.9,ease:'expo.out',stagger:.04});if(window.ScrollTrigger)ScrollTrigger.refresh()};
+  $$('.filter').forEach(x=>x.onclick=()=>{$$('.filter').forEach(y=>y.setAttribute('aria-pressed',y===x));pf=x.dataset.f;pOpen=false;pApply('all')});
+  pMore.onclick=()=>{pOpen=!pOpen;pApply('new');if(!pOpen){const t=$('#projekte');window.lenisRef?lenisRef.scrollTo(t,{offset:-80}):t.scrollIntoView({behavior:'smooth'})}};pApply();
   const pd=$('#pd'),pds=$('#pdScroll');let cur=-1,lastFocus=null;
   const fill=i=>{const p=PROJ[i];cur=i;
     $('#pdHero').src=p.hero==='3D'?projShot(p.id,'hero'):p.hero;$('#pdHero').alt=p.n;$('#pdTitle').textContent=p.n;$('#pdCity').textContent=p.city;{const x=$('#pdExp');x.hidden=!p.expose;if(p.expose)x.href=p.expose;}$('#pdMap').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.map||p.city);
@@ -1402,7 +1430,7 @@ window.IP={T,C,MAT,garden,site,exploded,projectScene,icon,live,snap,board,modern
     {let spin=0,k=0,last=0;SM.setTick(t=>{const dt=last?Math.min(.05,t-last):0;last=t;const want=P.p>.96?1:0;k+=(want-k)*.03;spin+=dt*6*k;sr.az=storyBaseAz+spin*k;if(k<.002)spin=0});}
     const mm=gsap.matchMedia();
     mm.add('(min-width:1081px)',()=>{S.pause(0);ScrollTrigger.create({trigger:'.story-art',start:'top 65%',once:true,onEnter:()=>S.timeScale(.55).play(0)})});
-    mm.add('(max-width:1080px)',()=>{gsap.set(items,{opacity:1,y:0});S.remove(items);S.pause(0);ScrollTrigger.create({trigger:'.story-art',start:'top 70%',once:true,onEnter:()=>S.timeScale(.8).play(0)})});
+    mm.add('(max-width:1080px)',()=>{S.pause(0);ScrollTrigger.create({trigger:'.story-art',start:'top 60%',once:true,onEnter:()=>S.timeScale(.6).play(0)})});
 
     // numbers
     $$('.lrow').forEach(r=>{const tl=gsap.timeline({scrollTrigger:{trigger:r,start:'top 85%'}});tl.from($('.lrow-line',r),{scaleX:0,duration:1.4,ease:'expo.inOut'}).from([$('.lrow-n',r),$('h3',r),$('p',r),...$$('.lrow-tags li',r)],{y:30,opacity:0,duration:1.1,ease:E,stagger:.08},'-=1').from($('.lrow-ic',r),{y:40,scale:.9,duration:1.3,ease:E},'-=1')});
