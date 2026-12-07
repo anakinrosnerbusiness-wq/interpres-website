@@ -80,6 +80,7 @@ header.hide{transform:translateY(-100%)}
 .hero-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-top:44px;flex-wrap:wrap}
 .hero-sub{font-size:21px;color:rgba(250,248,243,.85);max-width:30ch;line-height:1.45}
 .hero-foot{align-items:center!important}
+.hero-chips{display:none}
 .hero-art{margin:80px auto 0;width:100%;border-radius:32px;background:var(--paper);overflow:hidden;aspect-ratio:1280/620;will-change:transform;position:relative;isolation:isolate}
 .hero-art canvas,.story-art canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .h-chips{position:absolute;left:32px;bottom:30px;display:flex;gap:10px;flex-wrap:wrap;z-index:2}
@@ -649,15 +650,17 @@ footer{margin-top:0}
 .pmore button:hover{background:var(--ink);color:var(--bg)}.pmore sup{font-size:11px;opacity:.6}
 @media (max-width:760px){.pmore{margin-top:36px}.pmore button{width:100%;justify-content:center}}
 @media (max-width:1080px){
-  .hero{padding-top:92px!important}
-  .hero-ph{height:auto!important;min-height:0!important;display:flex;flex-direction:column-reverse;background:transparent!important;border-radius:0!important;overflow:visible!important}
-  .hero-ph img{position:relative!important;inset:auto!important;width:100%!important;height:auto!important;aspect-ratio:2/1;object-fit:cover;object-position:50% 45%!important;transform:none!important;border-radius:22px;margin-top:28px}
+  .hero{padding-top:88px!important}
+  .hero-ph{height:auto!important;min-height:0!important;display:block!important;background:var(--navy)!important;border-radius:26px!important;overflow:hidden!important}
+  .hero-ph img{position:relative!important;inset:auto!important;width:100%!important;height:auto!important;aspect-ratio:3/2;object-fit:cover;object-position:50% 38%!important;transform:none!important;display:block}
   .hero-ph::after{display:none}
-  .hero-ov{position:relative!important;padding:18px 2px 0!important;transform:none!important;opacity:1!important;color:var(--ink)!important}
-  .hero h1{font-size:clamp(44px,12.5vw,64px)!important;color:var(--ink)!important;text-shadow:none!important}
-  .hero-sub{color:var(--ink-2)!important;text-shadow:none!important;font-size:18px!important}
-  .hero-foot{margin-top:20px!important}
-  .hero-foot .btn-light{background:var(--ink)!important;color:var(--bg)!important}
+  .hero-ov{position:relative!important;margin-top:-96px;padding:104px 24px 26px!important;transform:none!important;opacity:1!important;color:var(--bg)!important;background:linear-gradient(180deg,rgba(24,34,59,0) 0,rgba(24,34,59,.82) 52px,var(--navy) 96px)}
+  .hero h1{font-size:clamp(42px,11.5vw,64px)!important;color:var(--bg)!important;text-shadow:none!important}
+  .hero-sub{color:rgba(250,248,243,.78)!important;text-shadow:none!important;font-size:17px!important;max-width:34ch}
+  .hero-foot{margin-top:18px!important;gap:22px!important;flex-direction:column;align-items:stretch!important}
+  .hero-foot .btn-light{justify-content:center;width:100%}
+  .hero-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+  .hero-chips span{font-size:12.5px;color:rgba(250,248,243,.8);border:1px solid rgba(250,248,243,.22);border-radius:999px;padding:5px 12px}
   .vid-box{aspect-ratio:16/9!important}.vid-box video{object-fit:contain!important}
   .vid-play span{width:52px!important;height:52px!important}.vid-play{left:14px!important;bottom:14px!important;font-size:14px!important}
 }
@@ -723,6 +726,7 @@ footer{margin-top:0}
         <p class="hero-sub js-fade" data-hero>Projektentwicklung in Magdeburg. Persönlich begleitet, vom ersten Gespräch bis zur Übergabe.</p>
         <a class="btn btn-light js-fade" data-hero href="#kontakt">Persönlich sprechen <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
+      <div class="hero-chips js-fade" data-hero><span>20+ Jahre</span><span>3.500 Einheiten</span><span>Magdeburg</span></div>
     </div>
   </div></div>
 </section>
