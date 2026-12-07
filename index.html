@@ -348,8 +348,8 @@ img[data-snap].ready,img[data-proj].ready{opacity:1}
 /* team */
 .team-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:70px}
 .team{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
-.person .ph{aspect-ratio:4/5;border-radius:28px;overflow:hidden;position:relative;background:var(--paper)}
-.person .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;transform:scale(1.12)}
+.person .ph{aspect-ratio:3/4;border-radius:28px;overflow:hidden;position:relative;background:var(--paper)}
+.person .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;z-index:1}
 .person .ph svg{position:absolute;inset:0;width:100%;height:100%}
 .person h3{font-size:30px;margin-top:24px}
 .person p{color:var(--muted);font-size:16px;margin-top:4px}
@@ -605,8 +605,7 @@ footer{margin-top:0}
   .st-dots{display:none}
   .contact{grid-template-columns:1fr;gap:50px}
   .team{grid-template-columns:1fr 1fr}
-  .team .person:last-child{grid-column:1/-1}
-  .team .person:last-child .ph{aspect-ratio:16/10}
+  .team{grid-template-columns:repeat(3,1fr)}
 }
 @media (max-width:760px){
   body{font-size:17px}
@@ -637,7 +636,7 @@ footer{margin-top:0}
   .team-head{flex-direction:column;align-items:flex-start}
   .team{grid-template-columns:1fr}
   .team .person:last-child{grid-column:auto}
-  .team .person:last-child .ph,.person .ph{aspect-ratio:4/4.2}
+  .team .person:last-child .ph,.person .ph{aspect-ratio:3/4}
   form{padding:30px 22px}
   .contact .tel{font-size:26px}
   .concept{left:auto;right:12px;bottom:12px}
@@ -1491,7 +1490,6 @@ window.IP={T,C,MAT,garden,site,exploded,projectScene,icon,live,snap,board,modern
     gsap.from($$('#steps3 .step'),{y:50,opacity:0,duration:1.4,ease:E,stagger:.15,scrollTrigger:{trigger:'#steps3',start:'top 82%'}});
 
     // team image parallax
-    $$('.person .ph img').forEach(im=>gsap.to(im,{yPercent:-8,ease:'none',scrollTrigger:{trigger:im.parentNode,start:'top bottom',end:'bottom top',scrub:true}}));
 
     // footer
 
