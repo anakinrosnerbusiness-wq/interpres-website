@@ -71,8 +71,8 @@ header.hide{transform:translateY(-100%)}
 
 /* hero */
 .hero{padding:104px 0 0}
-.hero-ph{position:relative;height:calc(100vh - 128px);min-height:560px;max-height:980px;border-radius:32px;overflow:hidden;background:var(--navy);isolation:isolate}
-.hero-ph img{position:absolute;inset:-6% 0;width:100%;height:112%;object-fit:cover;object-position:50% 30%;will-change:transform}
+.hero-ph{position:relative;height:auto;aspect-ratio:var(--ar,2.1);border-radius:32px;overflow:hidden;background:var(--navy);isolation:isolate}
+.hero-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;will-change:transform}
 .hero-ph::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(20,27,43,.62) 0%,rgba(20,27,43,.28) 30%,rgba(20,27,43,0) 52%);z-index:1}
 .hero-ph h1,.hero-ph p{text-shadow:0 2px 24px rgba(10,14,24,.35)}
 .hero-ov{position:absolute;left:0;right:0;bottom:0;padding:0 64px 60px;z-index:2;color:var(--bg)}
@@ -613,7 +613,7 @@ footer{margin-top:0}
   .wrap{width:calc(100% - 40px)}
   section{padding:120px 0}
   .hero{padding-top:84px}
-  .hero-ph{height:calc(100svh - 100px);min-height:520px;border-radius:24px}.hero-ph img{object-position:38% 30%}
+  .hero-ph{border-radius:24px}
   .hero-ov{padding:0 22px 28px}.hero-foot{gap:22px!important}
   .hero-ph::after{background:linear-gradient(0deg,rgba(20,27,43,.85) 0%,rgba(20,27,43,.35) 55%,rgba(20,27,43,0) 80%)}
   .hero-sub{font-size:19px}
@@ -651,8 +651,8 @@ footer{margin-top:0}
 @media (max-width:760px){.pmore{margin-top:36px}.pmore button{width:100%;justify-content:center}}
 @media (max-width:1080px){
   .hero{padding-top:88px!important}
-  .hero-ph{height:auto!important;min-height:0!important;display:block!important;background:var(--navy)!important;border-radius:26px!important;overflow:hidden!important}
-  .hero-ph img{position:relative!important;inset:auto!important;width:100%!important;height:auto!important;aspect-ratio:3/2;object-fit:cover;object-position:50% 38%!important;transform:none!important;display:block}
+  .hero-ph{height:auto!important;min-height:0!important;aspect-ratio:auto!important;display:block!important;background:var(--navy)!important;border-radius:26px!important;overflow:hidden!important}
+  .hero-ph img{position:relative!important;inset:auto!important;width:100%!important;height:auto!important;aspect-ratio:var(--ar,2.1);object-fit:contain;transform:none!important;display:block}
   .hero-ph::after{display:none}
   .hero-ov{position:relative!important;margin-top:-96px;padding:104px 24px 26px!important;transform:none!important;opacity:1!important;color:var(--bg)!important;background:linear-gradient(180deg,rgba(24,34,59,0) 0,rgba(24,34,59,.82) 52px,var(--navy) 96px)}
   .hero h1{font-size:clamp(42px,11.5vw,64px)!important;color:var(--bg)!important;text-shadow:none!important}
@@ -719,7 +719,7 @@ footer{margin-top:0}
 <!-- HERO -->
 <section class="hero">
   <div class="wrap"><div class="hero-ph" id="heroPh">
-    <img id="heroImg" src="https://interpres-ifa.de/wp-content/uploads/2026/03/Header1-Neu.jpg" alt="Das Team der Interpres GmbH im Büro in Magdeburg" fetchpriority="high">
+    <img id="heroImg" src="https://interpres-ifa.de/wp-content/uploads/2026/03/Header1-Neu.jpg" alt="Das Team der Interpres GmbH im Büro in Magdeburg" fetchpriority="high" onload="this.naturalWidth&&document.getElementById('heroPh').style.setProperty('--ar',this.naturalWidth/this.naturalHeight)">
     <div class="hero-ov">
       <h1 class="js-split" data-hero>Wohnraum mit Substanz.</h1>
       <div class="hero-foot">
@@ -1428,7 +1428,6 @@ window.IP={T,C,MAT,garden,site,exploded,projectScene,icon,live,snap,board,modern
       .to($$('.js-fade[data-hero]'),{y:0,opacity:1,duration:1.4,ease:E,stagger:.1},'-=1.2')
       .to('#heroPh',{clipPath:'inset(0% 0% 0% 0% round 32px)',duration:1.8,ease:'expo.inOut'},'-=2.4')
       .to('#heroImg',{scale:1,duration:2.6,ease:E},'<');
-    gsap.fromTo('#heroImg',{yPercent:0},{yPercent:9,ease:'none',scrollTrigger:{trigger:'#heroPh',start:'top top',end:'bottom top',scrub:true}});
     gsap.to('.hero-ov',{yPercent:-18,opacity:.2,ease:'none',scrollTrigger:{trigger:'#heroPh',start:'top top',end:'bottom 20%',scrub:true}});
 
     // other headings / fades
