@@ -385,13 +385,28 @@ form{background:var(--paper);border-radius:32px;padding:48px}
 form.sent .fb{display:none}
 form.sent .ok{display:block}
 
-footer{background:var(--navy);color:rgba(250,248,243,.65);padding:100px 0 40px;margin-top:60px;overflow:hidden}
+footer{background:var(--navy);color:rgba(250,248,243,.65);padding:96px 0 40px;margin-top:60px;overflow:hidden}
 .ftop{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;font-size:15px}
 .faddr{font-style:normal;line-height:1.8}
 .ftop ul{list-style:none;padding:0;margin:0;display:flex;gap:28px;flex-wrap:wrap}
 footer a:hover{color:var(--bg)}
 .fbig{font-family:var(--serif);font-size:clamp(80px,19vw,300px);line-height:.95;color:var(--bg);letter-spacing:-.04em;margin:90px 0 30px;display:flex;overflow:hidden;padding-bottom:.2em}
 .fbig span{display:inline-block}
+.fhead{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;padding-bottom:64px;margin-bottom:64px;border-bottom:1px solid rgba(250,248,243,.12)}
+.fhead h2{font-family:var(--serif);font-weight:400;font-size:clamp(40px,5.2vw,76px);line-height:1.02;letter-spacing:-.03em;color:var(--bg);margin:0}
+.facts{display:flex;gap:12px;flex-wrap:wrap}
+.fbtn-line{border-color:rgba(250,248,243,.3)!important;color:var(--bg)!important;background:transparent}
+.fbtn-line:hover{border-color:var(--bg)!important}
+.fgrid{display:grid;grid-template-columns:1.5fr 1.2fr .8fr .8fr;gap:48px;font-size:15px;margin-bottom:72px}
+.fgrid h4{font:500 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:rgba(250,248,243,.42);margin:4px 0 18px}
+.fgrid ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.fbrand .flogo{height:76px;margin-bottom:24px}
+.fbrand p{max-width:32ch;line-height:1.6;margin:0}
+.fmap{display:inline-block;margin-top:14px;color:var(--bg)}
+.fsoc{display:inline-flex;align-items:center;gap:10px}
+.fsoc svg{width:18px;height:18px}
+@media (max-width:1080px){.fgrid{grid-template-columns:1fr 1fr;gap:40px}}
+@media (max-width:760px){.fhead{padding-bottom:44px;margin-bottom:44px}.facts{width:100%}.facts .btn{flex:1 1 auto;justify-content:center}.fgrid{grid-template-columns:1fr 1fr;gap:36px 24px;margin-bottom:48px}.fbrand{grid-column:1/-1}.fgrid .fcol:nth-child(2){grid-column:1/-1}.fbrand .flogo{height:56px}}
 .fbot{display:flex;justify-content:space-between;gap:20px;font-size:13.5px;border-top:1px solid rgba(250,248,243,.12);padding-top:24px;flex-wrap:wrap}
 .concept{position:fixed;left:16px;bottom:16px;z-index:60;font-size:12px;color:var(--muted);background:rgba(250,248,243,.9);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
 
@@ -939,9 +954,32 @@ footer{margin-top:0}
 
 <footer>
   <div class="wrap">
-    <img class="flogo" src="https://interpres-ifa.de/wp-content/uploads/2021/03/Interpres-1c-weiss-Webseite.png" alt="Interpres GmbH" loading="lazy" onerror="this.remove()">
-    <div class="ftop"><address class="faddr">Villa Bennewitz<br>Kaiser Otto Ring 3, 39106 Magdeburg<br>Tel.: <a href="tel:+4939158242152">+49 (0) 391-58 24 21 52</a><br>Fax: +49 (0) 391-28 03 350-29<br>E-Mail: <a href="mailto:info@interpres-ifa.de">info@interpres-ifa.de</a></address>
-      <ul><li><a href="https://www.instagram.com/immo_interpres/" target="_blank" rel="noopener">Instagram</a></li></ul></div>
+    <div class="fhead">
+      <h2>Wohnraum<br>mit Substanz.</h2>
+      <div class="facts">
+        <a class="btn btn-light" href="#smart-living">Projekte ansehen <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn fbtn-line" href="tel:+4939158242152">0391 58 24 21 52</a>
+      </div>
+    </div>
+    <div class="fgrid">
+      <div class="fcol fbrand">
+        <img class="flogo" src="https://interpres-ifa.de/wp-content/uploads/2021/03/Interpres-1c-weiss-Webseite.png" alt="Interpres GmbH" loading="lazy" onerror="this.remove()">
+        <p>Projektentwicklung in Magdeburg seit über 20 Jahren. Persönlich begleitet, vom ersten Gespräch bis zur Übergabe.</p>
+      </div>
+      <div class="fcol">
+        <h4>Kontakt</h4>
+        <address class="faddr">Villa Bennewitz<br>Kaiser Otto Ring 3<br>39106 Magdeburg<br><a href="tel:+4939158242152">+49 (0) 391-58 24 21 52</a><br>Fax +49 (0) 391-28 03 350-29<br><a href="mailto:info@interpres-ifa.de">info@interpres-ifa.de</a></address>
+        <a class="fmap" href="https://www.google.com/maps/search/?api=1&amp;query=Interpres+GmbH+Kaiser-Otto-Ring+3+39106+Magdeburg" target="_blank" rel="noopener">Route planen ↗</a>
+      </div>
+      <div class="fcol">
+        <h4>Seiten</h4>
+        <ul><li><a href="#smart-living">Projekte</a></li><li><a href="#leistungen">Für Anleger</a></li><li><a href="#partner">Für Partner</a></li><li><a href="#team">Über uns</a></li><li><a href="#netzwerk">Partner</a></li></ul>
+      </div>
+      <div class="fcol">
+        <h4>Folgen</h4>
+        <ul><li><a class="fsoc" href="https://www.instagram.com/immo_interpres/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>Instagram</a></li></ul>
+      </div>
+    </div>
     <div class="fbot"><span>© 2026 Interpres GmbH</span><span><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutzerklärung</a> · <a href="#kontakt">Kontakt</a></span></div>
   </div>
 </footer>
