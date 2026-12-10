@@ -66,7 +66,11 @@ header.hide{transform:translateY(-100%)}
 .nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:right;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
 .nav ul a:hover::after{transform:scaleX(1);transform-origin:left}
 .nav .btn{height:44px;padding:0 22px;font-size:15px}
-.burger{display:none;background:none;border:0;padding:8px;cursor:pointer;color:var(--ink)}
+.burger{display:none;position:relative;width:44px;height:44px;margin-right:-8px;background:none;border:0;padding:0;cursor:pointer;color:var(--ink)}
+.burger span{position:absolute;left:11px;right:11px;height:1.6px;border-radius:2px;background:currentColor;transition:transform .45s cubic-bezier(.2,.8,.2,1),top .45s cubic-bezier(.2,.8,.2,1)}
+.burger span:first-child{top:17px}.burger span:last-child{top:25px}
+.burger[aria-expanded="true"] span:first-child{top:21px;transform:rotate(45deg)}
+.burger[aria-expanded="true"] span:last-child{top:21px;transform:rotate(-45deg)}
 .mobile{display:none;background:var(--bg)}
 
 /* hero */
@@ -629,9 +633,25 @@ footer{margin-top:0}
 @media (max-width:1080px){
   .nav ul,.nav>.btn{display:none}
   .burger{display:block}
-  .mobile.open{display:block;padding:8px 36px 30px;border-bottom:1px solid var(--line)}
-  .mobile a{display:block;padding:16px 0;border-bottom:1px solid var(--line);font-size:19px}
-  .mobile .btn{display:flex;justify-content:center;margin-top:22px;border:0}
+  .nav{height:72px}
+  header.solid{background:rgba(250,248,243,.97);backdrop-filter:none;-webkit-backdrop-filter:none}
+  header.menu-open{background:var(--bg)!important;box-shadow:0 1px 0 var(--line);transform:none!important}
+  .mobile{display:flex;flex-direction:column;position:fixed;left:0;right:0;top:var(--hh,72px);height:calc(100vh - var(--hh,72px));height:calc(100dvh - var(--hh,72px));background:var(--bg);padding:6px 28px calc(24px + env(safe-area-inset-bottom));overflow-y:auto;overscroll-behavior:contain;opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s linear .3s}
+  .mobile.open{opacity:1;visibility:visible;transition:opacity .3s ease}
+  .mob-nav a{display:flex;align-items:center;gap:18px;padding:19px 2px;border-bottom:1px solid var(--line);color:var(--ink);opacity:0;transform:translateY(14px);transition:opacity .45s cubic-bezier(.2,.8,.2,1),transform .55s cubic-bezier(.2,.8,.2,1)}
+  .mobile.open .mob-nav a{opacity:1;transform:none}
+  .mobile.open .mob-nav a:nth-child(2){transition-delay:.04s}.mobile.open .mob-nav a:nth-child(3){transition-delay:.08s}.mobile.open .mob-nav a:nth-child(4){transition-delay:.12s}.mobile.open .mob-nav a:nth-child(5){transition-delay:.16s}
+  .mob-nav .mn{font:500 12px var(--sans);letter-spacing:.12em;color:var(--brick);width:22px;flex:none}
+  .mob-nav .mt{font-family:var(--serif);font-size:30px;line-height:1.1;letter-spacing:-.02em}
+  .mob-nav svg{width:20px;height:20px;margin-left:auto;color:var(--muted);transition:transform .3s}
+  .mob-nav a:active svg{transform:translateX(4px);color:var(--ink)}
+  .mob-foot{margin-top:auto;padding-top:28px;display:grid;gap:10px;opacity:0;transform:translateY(14px);transition:opacity .45s .18s,transform .55s .18s cubic-bezier(.2,.8,.2,1)}
+  .mobile.open .mob-foot{opacity:1;transform:none}
+  .mob-foot .btn{justify-content:center;width:100%;height:56px}
+  .mob-call{background:transparent;border:1px solid var(--line)!important;color:var(--ink)}
+  .mob-call svg{width:18px;height:18px}
+  .mob-addr{margin:6px 0 0;font-size:13px;color:var(--muted);text-align:center}
+  html.menu-lock,html.menu-lock body{overflow:hidden}
   .story-inner{grid-template-columns:1fr;height:auto;padding:140px 0;gap:48px}
   .st-stage{height:auto}
   .st-item{position:relative;margin-bottom:40px}
@@ -739,12 +759,19 @@ footer{margin-top:0}
       <li><a href="#leistungen">Für Anleger</a></li>
       <li><a href="#partner">Für Partner</a></li>
       <li><a href="#team">Über uns</a></li>
-      <li><a href="#netzwerk">Partner</a></li>
+      <li><a href="#netzwerk">Netzwerk</a></li>
     </ul></nav>
     <a class="btn btn-ink" href="#kontakt">Rückruf anfordern</a>
-    <button class="burger" aria-label="Menü öffnen" aria-expanded="false" aria-controls="mob"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 9h16M4 15h16"/></svg></button>
+    <button class="burger" aria-label="Menü öffnen" aria-expanded="false" aria-controls="mob"><span></span><span></span></button>
   </div>
-  <div class="mobile" id="mob"><a href="#smart-living">Projekte</a><a href="#leistungen">Für Anleger</a><a href="#partner">Für Partner</a><a href="#team">Über uns</a><a href="#netzwerk">Partner</a><a class="btn btn-ink" href="#kontakt">Rückruf anfordern</a></div>
+  <div class="mobile" id="mob" aria-hidden="true">
+    <nav class="mob-nav" aria-label="Mobile Navigation"><a href="#smart-living"><span class="mn">01</span><span class="mt">Projekte</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="#leistungen"><span class="mn">02</span><span class="mt">Für Anleger</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="#partner"><span class="mn">03</span><span class="mt">Für Partner</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="#team"><span class="mn">04</span><span class="mt">Über uns</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="#netzwerk"><span class="mn">05</span><span class="mt">Netzwerk</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></nav>
+    <div class="mob-foot">
+      <a class="btn btn-ink" href="#kontakt">Rückruf anfordern</a>
+      <a class="btn mob-call" href="tel:+4939158242152"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>0391 58 24 21 52</a>
+      <p class="mob-addr">Villa Bennewitz · Kaiser-Otto-Ring 3 · Magdeburg</p>
+    </div>
+  </div>
 </header>
 
 <main id="top">
@@ -997,7 +1024,7 @@ footer{margin-top:0}
       </div>
       <div class="fcol">
         <h4>Seiten</h4>
-        <ul><li><a href="#smart-living">Projekte</a></li><li><a href="#leistungen">Für Anleger</a></li><li><a href="#partner">Für Partner</a></li><li><a href="#team">Über uns</a></li><li><a href="#netzwerk">Partner</a></li></ul>
+        <ul><li><a href="#smart-living">Projekte</a></li><li><a href="#leistungen">Für Anleger</a></li><li><a href="#partner">Für Partner</a></li><li><a href="#team">Über uns</a></li><li><a href="#netzwerk">Netzwerk</a></li></ul>
       </div>
       <div class="fcol ffollow">
         <h4>Folgen</h4>
@@ -1377,8 +1404,12 @@ window.IP={T,C,MAT,garden,site,exploded,projectScene,icon,live,snap,board,modern
   // basic interactions
   const hdr=$('#hdr');let lastY=0;
   const onScroll=y=>{hdr.classList.toggle('solid',y>20);hdr.classList.toggle('hide',y>lastY+2&&y>500&&!$('#mob').classList.contains('open'));if(y<lastY-2)hdr.classList.remove('hide');lastY=y};
-  const b=$('.burger'),m=$('#mob');b.onclick=()=>{const o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);hdr.classList.add('solid')};
-  $$('a',m).forEach(a=>a.addEventListener('click',()=>{m.classList.remove('open');b.setAttribute('aria-expanded',false)}));
+  const b=$('.burger'),m=$('#mob');
+  const setMenu=o=>{if(o===m.classList.contains('open'))return;document.documentElement.style.setProperty('--hh',hdr.offsetHeight+'px');m.classList.toggle('open',o);m.setAttribute('aria-hidden',!o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Menü schließen':'Menü öffnen');hdr.classList.toggle('menu-open',o);document.documentElement.classList.toggle('menu-lock',o);if(o){hdr.classList.remove('hide');hdr.classList.add('solid');window.lenisRef&&lenisRef.stop()}else{hdr.classList.toggle('solid',scrollY>20);window.lenisRef&&lenisRef.start()}};
+  b.onclick=()=>setMenu(!m.classList.contains('open'));
+  $$('a',m).forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+  addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
+  addEventListener('resize',()=>{if(innerWidth>1080)setMenu(false)});
   const f=$('#cf');const setRole=v=>{const r=f.querySelector(`input[value="${v}"]`);if(r)r.checked=true};
   $$('[data-role]').forEach(a=>a.addEventListener('click',()=>setRole(a.dataset.role)));
   $$('[data-topic]').forEach(a=>a.addEventListener('click',()=>{setRole('anleger');window.__lastTopic=a.dataset.topic||''}));
