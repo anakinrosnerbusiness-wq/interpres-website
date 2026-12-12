@@ -197,6 +197,13 @@ body.night .hud .track{background:rgba(255,255,255,.22)}
   .stats{border-radius:18px}
   .stat{padding:26px 0}
 }
+
+.ch h2 em{color:#A57B38}
+.ch p{color:rgba(24,34,59,.78)}
+.ch .no{color:#A57B38}.ch .no::after{background:#A57B38}
+.sticky::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(248,243,236,.72) 0%,rgba(248,243,236,.45) 30%,rgba(248,243,236,0) 52%)}
+.sticky>*:not(canvas){z-index:2}
+@media (max-width:820px){.sticky::before{background:linear-gradient(0deg,rgba(248,243,236,.55) 0%,rgba(248,243,236,0) 45%)}}
 </style>
 </head>
 <body class="loading">
@@ -232,14 +239,14 @@ body.night .hud .track{background:rgba(255,255,255,.22)}
         <div class="eyeb ia">Projektentwicklung · Magdeburg</div>
         <h1><span class="ln"><span>Vom Plan</span></span><span class="ln"><span>zum <em>Zuhause.</em></span></span></h1>
       </div>
-      <div class="foot"><p class="ia2">Scrollen Sie und sehen Sie zu, wie aus einem leeren Grundstück ein Haus wird, in dem Menschen gern wohnen.</p></div>
+      <div class="foot"><p class="ia2">Scrollen Sie und sehen Sie zu, wie aus einem leeren Grundstück ein Zuhause wird.</p></div>
     </div>
 
-    <div class="ch" data-a=".11" data-b=".27" data-name="Grundstück"><div class="no">01 · Das Grundstück</div><h2>Alles beginnt mit einem <em>Plan.</em></h2><p>Wir finden Grundstücke und Gebäude mit Potenzial und planen jedes Detail, bevor gebaut wird.</p></div>
-    <div class="ch" data-a=".27" data-b=".43" data-name="Rohbau"><div class="no">02 · Der Rohbau</div><h2>Stein auf <em>Stein.</em></h2><p>Decke für Decke, mit Partnern aus der Region und einem Team, das jede Baustelle selbst begleitet.</p></div>
-    <div class="ch" data-a=".43" data-b=".6" data-name="Fassade"><div class="no">03 · Die Fassade</div><h2>Mit <em>Charakter.</em></h2><p>Fassade, Fenster, Balkone. Gebaut, damit es auch in dreißig Jahren noch gut aussieht.</p></div>
-    <div class="ch" data-a=".6" data-b=".78" data-name="Details"><div class="no">04 · Die Details</div><h2>Bis ins <em>Detail.</em></h2><p>Dachterrasse, Grünflächen, Bäume. Gutes Wohnen fängt schon vor der Haustür an.</p></div>
-    <div class="ch night" data-a=".78" data-b="1.01" data-name="Zuhause"><div class="no">05 · Zuhause</div><h2>Licht <em>an.</em></h2><p>Bezugsfertig übergeben. Wohnungen, in denen Menschen gern leben und die für Anleger langfristig funktionieren.</p></div>
+    <div class="ch" data-a=".06" data-b=".27" data-name="Grundstück"><div class="no">01 · Das Grundstück</div><h2>Alles beginnt mit einem <em>Plan.</em></h2><p>Wir finden Grundstücke und Gebäude mit Potenzial und planen jedes Detail, bevor gebaut wird.</p></div>
+    <div class="ch" data-a=".27" data-b=".52" data-name="Rohbau"><div class="no">02 · Der Rohbau</div><h2>Stein auf <em>Stein.</em></h2><p>Decke für Decke, mit Partnern aus der Region und einem Team, das jede Baustelle selbst begleitet.</p></div>
+    <div class="ch" data-a=".52" data-b=".68" data-name="Fassade"><div class="no">03 · Die Fassade</div><h2>Mit <em>Charakter.</em></h2><p>Fassade, Fenster, Balkone. Gebaut, damit es auch in dreißig Jahren noch gut aussieht.</p></div>
+    <div class="ch" data-a=".68" data-b=".79" data-name="Details"><div class="no">04 · Die Details</div><h2>Bis ins <em>Detail.</em></h2><p>Dachterrasse, Grünflächen, Bäume. Gutes Wohnen fängt schon vor der Haustür an.</p></div>
+    <div class="ch" data-a=".79" data-b="1.01" data-name="Zuhause"><div class="no">05 · Zuhause</div><h2>Licht <em>an.</em></h2><p>Bezugsfertig übergeben. Wohnungen, in denen Menschen gern leben und die für Anleger langfristig funktionieren.</p></div>
 
     <div class="hud" id="hud">
       <div class="cnt"><span class="roll"><div id="roll"><div>01</div><div>02</div><div>03</div><div>04</div><div>05</div></div></span><span style="opacity:.5">/ 05</span></div>
@@ -300,7 +307,6 @@ body.night .hud .track{background:rgba(255,255,255,.22)}
 <script src="vendor/ScrollTrigger.min.js"></script>
 <script src="vendor/lenis.min.js"></script>
 <script type="module">
-import * as THREE from './vendor/three.min.js';
 (()=>{
 gsap.registerPlugin(ScrollTrigger);
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -332,9 +338,9 @@ $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=$(a.getAttr
 const intro={go:0,a:0};
 gsap.to('.loader .mid span',{y:0,duration:1.1,ease:'expo.out',delay:.15});
 const ld={v:0};
-gsap.to(ld,{v:100,duration:1.7,ease:'power2.inOut',onUpdate(){$('#num').textContent=String(Math.floor(ld.v)).padStart(2,'0');gsap.set('#bar',{scaleX:ld.v/100})}});
+gsap.to(ld,{v:100,duration:1.7,ease:'power2.inOut',onUpdate(){const v=Math.min(ld.v,(typeof loadedN!=='undefined'?loadedN/147:0)*100);$('#num').textContent=String(Math.floor(v)).padStart(2,'0');gsap.set('#bar',{scaleX:v/100})}});
 const fontsReady=document.fonts?Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,2500))]):0;
-Promise.all([new Promise(r=>setTimeout(r,1800)),fontsReady]).then(()=>{
+Promise.all([new Promise(r=>setTimeout(r,1800)),fontsReady,window.__framesReady]).then(()=>{
   $('#num').textContent='100';gsap.set('#bar',{scaleX:1});
   const tl=gsap.timeline({onComplete(){document.body.classList.remove('loading');$('#loader').remove();lenis&&lenis.start();ScrollTrigger.refresh()}});
   tl.to('.loader .mid span',{y:'-110%',duration:.6,ease:'power3.in'})
@@ -346,164 +352,46 @@ Promise.all([new Promise(r=>setTimeout(r,1800)),fontsReady]).then(()=>{
     .fromTo('#hd',{y:-30,opacity:0},{y:0,opacity:1,duration:1,ease:'expo.out'},'<');
 });
 
-/* ---------- 3D-Szene: ein Haus baut sich beim Scrollen ---------- */
-const cv=$('#cv');
-const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'});
+/* ---------- Bildsequenz: Haus baut sich beim Scrollen ---------- */
+const cv=$('#cv'),cx=cv.getContext('2d');
 const MOB=matchMedia('(max-width:820px)').matches;
-R.setPixelRatio(Math.min(devicePixelRatio||1,MOB?1.6:1.75));
-R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
-R.outputColorSpace=THREE.SRGBColorSpace;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.08;
-const scene=new THREE.Scene();
-const BG=new THREE.Color('#F7F4EE'),BGN=new THREE.Color('#0E1424'),bgc=BG.clone();
-scene.background=bgc;scene.fog=new THREE.Fog(bgc,90,170);
-const cam=new THREE.PerspectiveCamera(30,1,.5,400);
-const hemi=new THREE.HemisphereLight('#ffffff','#d8cdb8',1.25);scene.add(hemi);
-const sun=new THREE.DirectionalLight('#fff3e2',2.4);sun.position.set(-26,42,30);sun.castShadow=true;
-sun.shadow.mapSize.set(MOB?1024:2048,MOB?1024:2048);Object.assign(sun.shadow.camera,{left:-30,right:30,top:30,bottom:-30,near:1,far:130});
-sun.shadow.bias=-.0003;sun.shadow.normalBias=.03;sun.shadow.radius=4;scene.add(sun);
-const fill=new THREE.DirectionalLight('#dfe6ff',.35);fill.position.set(30,18,-20);scene.add(fill);
-
-const std=(c,r=.88,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
-const M={plate:std('#F0EBE1'),lot:std('#E6DCC8'),concrete:std('#CFC9BF'),wall:std('#F7F3EC'),base:std('#DCCBA9'),
-  dark:std('#3A4256',.6),rail:new THREE.MeshStandardMaterial({color:'#c9d3e2',roughness:.1,transparent:true,opacity:.35}),
-  lawn:std('#D9DCC2'),path:std('#E9E1D0'),crown:std('#C8CFAE',.95),trunk:std('#B7A68A'),
-  line:new THREE.LineBasicMaterial({color:'#C9A46A',transparent:true,opacity:0})};
-M.crown.flatShading=true;
-const glass=[...Array(6)].map(()=>new THREE.MeshStandardMaterial({color:'#56627C',roughness:.15,metalness:.4,emissive:new THREE.Color('#FFC27A'),emissiveIntensity:0}));
-
-const world=new THREE.Group();scene.add(world);
-const E=[];// animierte Teile
-function add(o,parent=world){o.traverse(c=>{if(c.isMesh){c.castShadow=true;c.receiveShadow=true}});parent.add(o);return o}
-function box(w,h,d,mat,x=0,y=0,z=0,bottomAnchor=true){const g=new THREE.BoxGeometry(w,h,d);if(bottomAnchor)g.translate(0,h/2,0);const m=new THREE.Mesh(g,mat);m.position.set(x,y,z);return m}
-function anim(o,kind,t0,d){o.userData.base=o.position.clone();o.userData.bs=o.scale.clone();E.push({o,kind,t0,d});o.visible=false;return o}
-
-// Sockel / Grundplatte
-const plate=new THREE.Mesh(new THREE.CylinderGeometry(20,20.4,1,96),M.plate);plate.position.y=-.6;plate.receiveShadow=true;world.add(plate);
-const lot=box(30,.04,21,M.lot,0,0,0);lot.receiveShadow=true;world.add(lot);
-
-const W=16,D=10,F=5,FH=3,Y0=.55;
-// Goldene Planlinien
-function rectLine(w,d,y){const g=new THREE.BufferGeometry().setFromPoints([[-w/2,-d/2],[w/2,-d/2],[w/2,d/2],[-w/2,d/2],[-w/2,-d/2]].map(([x,z])=>new THREE.Vector3(x,y,z)));return new THREE.Line(g,M.line)}
-world.add(rectLine(W,D,.08));world.add(rectLine(W+8,D+6,.08));
-const grid=new THREE.Group();for(let i=-3;i<=3;i++){grid.add(rectLine(.001,D+6,.08).translateX(i*(W/6)))}
-world.add(grid);
-
-// Fundament
-anim(add(box(W+.8,Y0,D+.8,M.concrete)),'rise',.12,.035);
-
-// Rohbau: Stützen + Decken
-const colX=[...Array(6)].map((_,i)=>-W/2+.4+i*(W-.8)/5),colZ=[-D/2+.4,0,D/2-.4];
-for(let f=0;f<F;f++){
-  const y=Y0+f*FH,t=.15+f*.05;
-  colX.forEach((x,i)=>colZ.forEach((z,j)=>anim(add(box(.42,FH-.3,.42,M.concrete,x,y,z)),'rise',t+(i+j)*.002,.025)));
-  anim(add(box(W+.4,.3,D+.4,M.concrete,0,y+FH-.3,0)),'drop',t+.022,.03);
-}
-
-// Fassade je Geschoss
-const winsX=6,winsZ=3,ww=1.45,wh=1.65,sill=.6,th=.28;
-function wall(len,count,isX,fmat){
-  const g=new THREE.Group(),h=FH-.3,seg=len/count;
-  for(let k=0;k<count;k++){
-    const c=-len/2+seg*(k+.5),pw=(seg-ww)/2;
-    const parts=[[c-ww/2-pw/2,0,pw,h],[c+ww/2+pw/2,0,pw,h],[c,0,ww,sill],[c,sill+wh,ww,h-sill-wh]];
-    parts.forEach(([u,v,l,hh])=>{const m=box(isX?l:th,hh,isX?th:l,fmat,isX?u:0,v,isX?0:u);g.add(m)});
-    const gl=new THREE.Mesh(new THREE.BoxGeometry(isX?ww:.06,wh,isX?.06:ww),glass[(k*7+count*3+Math.floor(Math.random()*6))%6]);
-    gl.position.set(isX?c:0,sill+wh/2,isX?-.04:0);g.add(gl);
-  }
-  return g;
-}
-for(let f=0;f<F;f++){
-  const y=Y0+f*FH,t=.44+f*.026,fm=f===0?M.base:M.wall;
-  const fl=new THREE.Group();fl.position.y=y;
-  const front=wall(W,winsX,true,fm);front.position.z=D/2-th/2;fl.add(front);
-  const back=wall(W,winsX,true,fm);back.position.z=-D/2+th/2;fl.add(back);
-  const l=wall(D-2*th,winsZ,false,fm);l.position.x=-W/2+th/2;fl.add(l);
-  const r=wall(D-2*th,winsZ,false,fm);r.position.x=W/2-th/2;fl.add(r);
-  anim(add(fl),'rise',t,.05);
-  // Gesims-Band
-  anim(add(box(W+.5,.14,D+.5,M.wall,0,y+FH-.3,0)),'rise',t+.03,.02);
-  // Balkone
-  if(f>0)[1,4].forEach((k,i)=>{const bx=-W/2+(W/winsX)*(k+.5);const b=new THREE.Group();
-    b.add(box(2.4,.16,1.4,M.wall,0,0,.7,true));b.add(box(2.4,.95,.04,M.rail,0,.16,1.38));
-    b.add(box(.04,.95,1.4,M.rail,-1.18,.16,.7));b.add(box(.04,.95,1.4,M.rail,1.18,.16,.7));
-    b.position.set(bx,y,D/2);anim(add(b),'slide',.55+f*.013+i*.006,.035)});
-}
-// Dach
-const roofY=Y0+F*FH;
-const par=new THREE.Group();
-par.add(box(W+.4,.7,.25,M.wall,0,0,D/2+.08));par.add(box(W+.4,.7,.25,M.wall,0,0,-D/2-.08));
-par.add(box(.25,.7,D+.4,M.wall,W/2+.08,0,0));par.add(box(.25,.7,D+.4,M.wall,-W/2-.08,0,0));
-par.position.y=roofY;anim(add(par),'rise',.6,.03);
-const ph=new THREE.Group();ph.add(box(7,2.5,5.2,M.wall,0,0,-1.2));
-const phg=new THREE.Mesh(new THREE.BoxGeometry(6.2,1.8,.06),glass[2]);phg.position.set(0,1.05,1.43);ph.add(phg);
-ph.add(box(8.4,.18,6.6,M.wall,0,2.5,-1));ph.position.y=roofY;anim(add(ph),'rise',.625,.035);
-const terr=box(W-1,.06,3.4,M.path,0,roofY+.02,3);anim(add(terr),'fade',.64,.02);
-[-5,5].forEach((x,i)=>anim(add(box(1.2,.6,1.2,M.lawn,x,roofY,3.6)),'pop',.655+i*.01,.03));
-
-// Außenanlagen
-anim(add(box(3,.08,6,M.path,0,0,D/2+3)),'rise',.66,.03);
-[[-9.5,8,6,3.8],[9.5,8,6,3.8],[-13,0,3.6,12],[13,0,3.6,12]].forEach(([x,z,w,d],i)=>anim(add(box(w,.12,d,M.lawn,x,0,z)),'rise',.665+i*.008,.03));
-const crownG=new THREE.IcosahedronGeometry(1,1);
-[[-11,9],[-7.5,10],[7.5,10],[11,9],[-14,3],[-14,-3.5],[14,3],[14,-3.5],[-10,-8.5],[0,-9],[10,-8.5],[-5,-9.5]].forEach(([x,z],i)=>{
-  const t=new THREE.Group(),s=.85+((i*37)%10)/22;
-  t.add(box(.18,1.3*s,.18,M.trunk));const c=new THREE.Mesh(crownG,M.crown);c.scale.setScalar(1.25*s);c.position.y=1.3*s+.9*s;t.add(c);
-  t.position.set(x,0,z);t.rotation.y=i;anim(add(t),'pop',.68+i*.006,.04)});
-// Laternen (leuchten nachts)
-const lampMat=new THREE.MeshStandardMaterial({color:'#fff',emissive:new THREE.Color('#FFD39A'),emissiveIntensity:0});
-[[-2.2,9.5],[2.2,9.5],[-2.2,13],[2.2,13]].forEach(([x,z],i)=>{const l=new THREE.Group();l.add(box(.08,1.6,.08,M.dark));const b=new THREE.Mesh(new THREE.SphereGeometry(.16,12,8),lampMat);b.position.y=1.68;l.add(b);l.position.set(x,0,z);anim(add(l),'pop',.7+i*.008,.03)});
-const warm=new THREE.PointLight('#FFB866',0,30,1.6);warm.position.set(0,6,D/2+4);scene.add(warm);
-
-/* Kamera & Ablauf */
-const backOut=t=>{const c=1.6;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)};
-let VW=0,VH=0;
-function size(){VW=cv.clientWidth;VH=cv.clientHeight;R.setSize(VW,VH,false);cam.aspect=VW/VH;
-  if(VW>820)cam.setViewOffset(VW,VH,-VW*.19,VH*.02,VW,VH);else cam.setViewOffset(VW,VH,0,VH*.2,VW,VH);
-  cam.updateProjectionMatrix()}
-const mouse={x:0,y:0,sx:0,sy:0};
-addEventListener('pointermove',e=>{mouse.x=e.clientX/innerWidth-.5;mouse.y=e.clientY/innerHeight-.5});
-let P=0;const hd=$('#hd'),introEl=$('#intro'),tgt=new THREE.Vector3();
-const clock=new THREE.Clock();
+const N=147,DIR=MOB?'seq/m/':'seq/d/';
+const frames=new Array(N);let loadedN=0;
+for(let i=0;i<N;i++){const im=new Image();im.decoding='async';im.onload=()=>{loadedN++;im.ok=1};im.src=DIR+String(i+1).padStart(3,'0')+'.webp';frames[i]=im}
+window.__framesReady=new Promise(r=>{const t=setInterval(()=>{if(loadedN>=N*.6||loadedN===N){clearInterval(t);r()}},80)});
+let VW=0,VH=0,DPR=1;const smpC=document.createElement('canvas');smpC.width=smpC.height=1;const smp=smpC.getContext('2d',{willReadFrequently:true});
+function size(){DPR=Math.min(devicePixelRatio||1,2);VW=cv.clientWidth;VH=cv.clientHeight;cv.width=VW*DPR;cv.height=VH*DPR;cx.setTransform(DPR,0,0,DPR,0,0);cx.imageSmoothingQuality='high'}
+function near(i){for(let d=0;d<N;d++){if(frames[i-d]&&frames[i-d].ok)return frames[i-d];if(frames[i+d]&&frames[i+d].ok)return frames[i+d]}return null}
+function paint(im,x0,y0,fw,fh,a){const iw=im.naturalWidth,ih=im.naturalHeight;cx.globalAlpha=a;
+  cx.drawImage(im,x0,y0,fw,fh);
+  if(x0>0)cx.drawImage(im,0,0,2,ih,0,y0,x0+1,fh);
+  if(x0+fw<VW)cx.drawImage(im,iw-2,0,2,ih,x0+fw-1,y0,VW-x0-fw+1,fh);
+  if(y0>0)cx.drawImage(im,0,0,iw,2,x0,0,fw,y0+1);
+  if(y0+fh<VH&&!MOB)cx.drawImage(im,0,ih-2,iw,2,x0,y0+fh-1,fw,VH-y0-fh+1);
+  if(x0>0&&y0>0)cx.drawImage(im,0,0,2,2,0,0,x0+1,y0+1);
+  if(x0+fw<VW&&y0>0)cx.drawImage(im,iw-2,0,2,2,x0+fw-1,0,VW-x0-fw+1,y0+1);
+  if(!MOB&&x0>0&&y0+fh<VH)cx.drawImage(im,0,ih-2,2,2,0,y0+fh-1,x0+1,VH-y0-fh+1);
+  if(!MOB&&x0+fw<VW&&y0+fh<VH)cx.drawImage(im,iw-2,ih-2,2,2,x0+fw-1,y0+fh-1,VW-x0-fw+1,VH-y0-fh+1);
+  cx.globalAlpha=1}
+const mouse={x:0,sx:0};addEventListener('pointermove',e=>{mouse.x=e.clientX/innerWidth-.5});
+let P=0,F=0;const hd=$('#hd'),introEl=$('#intro');
 function draw(){
-  const p=P,tm=clock.getElapsedTime();
-  mouse.sx+=(mouse.x-mouse.sx)*.05;mouse.sy+=(mouse.y-mouse.sy)*.05;
-  const ia=intro.go;
-
-  // Bauteile
-  for(const e of E){const k=seg(p,e.t0,e.t0+e.d),o=e.o,b=o.userData.base;
-    o.visible=k>0;if(!o.visible)continue;
-    if(e.kind==='rise'){o.scale.y=Math.max(.001,ease(k))}
-    else if(e.kind==='drop'){const q=eo(k);o.position.y=b.y+(1-q)*14}
-    else if(e.kind==='pop'){o.scale.setScalar(Math.max(.001,backOut(k)))}
-    else if(e.kind==='slide'){o.position.z=b.z-(1-eo(k))*1.6;o.scale.setScalar(Math.max(.001,eo(k)))}
-    else if(e.kind==='fade'){o.scale.set(1,1,Math.max(.001,eo(k)))}}
-  M.line.opacity=.9*ia*(1-seg(p,.4,.52));
-
-  // Nacht
-  const n=ease(seg(p,.79,.88));
-  bgc.copy(BG).lerp(BGN,n);scene.fog.color.copy(bgc);
-  hemi.intensity=1.25-1.05*n;hemi.color.setRGB(1-.55*n,1-.45*n,1-.2*n);
-  sun.intensity=2.4-2.2*n;fill.intensity=.35+.25*n;
-  glass.forEach((g,i)=>{g.emissiveIntensity=1.25*ease(seg(p,.8+i*.012,.85+i*.012))});
-  lampMat.emissiveIntensity=3*n;warm.intensity=22*n;
-  M.plate.color.set('#EEE7D9');
-  document.body.classList.toggle('night',n>.5&&$('.sticky').getBoundingClientRect().bottom>70);
-
-  // Kamera
-  const th=lerp(.95,-.62,ease(seg(p,0,1)))+mouse.sx*.12+Math.sin(tm*.25)*.02;
-  const el=THREE.MathUtils.degToRad(lerp(46,15,ease(seg(p,.04,.9)))+mouse.sy*3);
-  const fit=Math.max(1,.95/cam.aspect);
-  let rad=lerp(92,66,ease(seg(p,0,.55)))*fit+(1-eo(ia))*30;
-  rad=lerp(rad,46*fit,ease(seg(p,.86,1)));
-  scene.fog.near=70*fit;scene.fog.far=190*fit;
-  tgt.set(lerp(0,1.5,seg(p,.86,1)),lerp(2,8.2,ease(seg(p,.08,.65))),lerp(0,1.5,seg(p,.86,1)));
-  cam.position.set(tgt.x+rad*Math.cos(el)*Math.sin(th),tgt.y+rad*Math.sin(el),tgt.z+rad*Math.cos(el)*Math.cos(th));
-  cam.lookAt(tgt);
-  world.position.y=-(1-eo(ia))*4;world.rotation.y=(1-eo(ia))*.5;
-  R.render(scene,cam);
-
-  const io=1-seg(p,.02,.08);
+  const ia=intro.go;mouse.sx+=(mouse.x-mouse.sx)*.05;
+  const target=seg(P,.02,.97)*(N-1);F+=(target-F)*.22;if(Math.abs(target-F)<.01)F=target;
+  const i=Math.floor(F),fr=F-i,a=near(i),b=near(Math.min(N-1,i+1));
+  if(!a)return;
+  const ar=a.naturalWidth/a.naturalHeight;let fw,fh,x0,y0;
+  const z=1.06-.06*eo(ia);
+  if(VW>820){fh=VH*z;fw=fh*ar;if(fw<VW*1.02){fw=VW*1.02*z;fh=fw/ar}
+    x0=(VW-fw)/2+VW*.15+mouse.sx*-14;y0=(VH-fh)/2}
+  else{fw=VW*1.62*z;fh=fw/ar;x0=(VW-fw)/2+VW*.08;y0=VH*.1}
+  paint(a,x0,y0,fw,fh,1);
+  if(b&&b!==a&&fr>.02)paint(b,x0,y0,fw,fh,fr);
+  if(MOB){smp.drawImage(a,0,a.naturalHeight-6,a.naturalWidth,6,0,0,1,1);const d=smp.getImageData(0,0,1,1).data,c=`rgb(${d[0]},${d[1]},${d[2]})`;
+    const fy=y0+fh*.7,ey=y0+fh;const g=cx.createLinearGradient(0,fy,0,ey);g.addColorStop(0,`rgba(${d[0]},${d[1]},${d[2]},0)`);g.addColorStop(1,c);
+    cx.fillStyle=g;cx.fillRect(0,fy,VW,ey-fy+1);cx.fillStyle=c;cx.fillRect(0,ey,VW,VH-ey)}
+  const io=1-seg(P,.02,.07);
   introEl.style.opacity=io;introEl.style.transform=`translateY(${-60*(1-io)}px)`;
-  if(!hd.classList.contains('solid'))hd.classList.toggle('dark',document.body.classList.contains('night'));
 }
 
 /* Kapiteltexte */
@@ -530,8 +418,8 @@ ScrollTrigger.create({trigger:'#stage',start:'top top',end:'bottom bottom',onUpd
   let idx=-1;chs.forEach((c,i)=>{if(P>=c.a&&P<c.b)idx=i});
   if(P>.985)idx=-1;
   setActive(idx,dir);
-  gsap.set('#fill',{scaleX:seg(P,.11,.98)});
-  $('#hud').style.opacity=P>.1&&P<.985?1:0;
+  gsap.set('#fill',{scaleX:seg(P,.06,.98)});
+  $('#hud').style.opacity=P>.05&&P<.985?1:0;
 }});
 gsap.ticker.add(draw);
 addEventListener('resize',size);size();
