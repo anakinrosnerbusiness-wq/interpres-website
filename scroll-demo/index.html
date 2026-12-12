@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Interpres · Aus Alt wird Zuhause (Testseite)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/alt.jpg">
+<style>
+:root{--navy:#18223B;--deep:#0E1424;--sand:#EEE5D3;--creme:#FAF8F3;--gold:#C9A46A;--serif:'Playfair Display',Georgia,serif;--sans:'Inter',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--creme)}
+body{font-family:var(--sans);color:var(--navy);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+
+/* Header */
+.hd{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:22px clamp(20px,4vw,56px);transition:color .4s}
+.hd img{height:34px;display:block;transition:filter .4s}
+.hd.on-img img{filter:brightness(0) invert(1)}
+.hd.on-img{color:#fff}
+.hd.solid{background:rgba(250,248,243,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--navy);padding-top:14px;padding-bottom:14px}
+.hd.solid img{filter:none}
+.hd .cta{font-size:13px;font-weight:500;letter-spacing:.02em;border:1px solid currentColor;border-radius:999px;padding:10px 18px;transition:background .3s,color .3s}
+.hd .cta:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
+
+/* Scroll-Bühne */
+.stage{position:relative;height:760vh}
+.sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+
+.intro{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(96px,14vh,140px) clamp(20px,4vw,56px) clamp(28px,5vh,48px);pointer-events:none}
+.intro h1{font-family:var(--serif);font-weight:400;font-size:clamp(52px,7.4vw,128px);line-height:.92;letter-spacing:-.02em;text-transform:uppercase}
+.intro h1 em{font-style:italic;color:var(--gold);text-transform:none}
+.intro .row{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;font-size:14px;line-height:1.5;color:#5b6273}
+.intro .hint{display:flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.intro .hint i{width:1px;height:38px;background:currentColor;position:relative;overflow:hidden}
+.intro .hint i::after{content:"";position:absolute;left:0;top:-40%;width:1px;height:40%;background:var(--gold);animation:drop 1.8s ease-in-out infinite}
+@keyframes drop{to{top:100%}}
+
+.ch{position:absolute;left:clamp(20px,4vw,56px);right:clamp(20px,4vw,56px);bottom:clamp(36px,9vh,96px);color:#fff;pointer-events:none;opacity:0;will-change:opacity,transform}
+.ch .no{display:flex;align-items:center;gap:14px;font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:18px}
+.ch .no::after{content:"";width:48px;height:1px;background:var(--gold)}
+.ch h2{font-family:var(--serif);font-weight:400;font-size:clamp(44px,8.2vw,132px);line-height:.95;letter-spacing:-.02em;text-transform:uppercase;max-width:12ch}
+.ch p{margin-top:20px;max-width:440px;font-size:clamp(15px,1.2vw,17px);line-height:1.6;color:rgba(255,255,255,.82)}
+.ch.right{text-align:right}.ch.right h2,.ch.right p{margin-left:auto}.ch.right .no{justify-content:flex-end}
+
+.tag{position:absolute;top:clamp(90px,13vh,120px);font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#fff;background:rgba(14,20,36,.45);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:8px 14px;border-radius:999px;opacity:0;pointer-events:none}
+.tag.l{left:clamp(20px,4vw,56px)}.tag.r{right:clamp(20px,4vw,56px)}
+
+.rail{position:absolute;right:clamp(14px,2vw,28px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:14px;font-size:11px;font-weight:600;letter-spacing:.1em;color:#fff;opacity:0;transition:opacity .4s}
+.rail span{opacity:.35;transition:opacity .3s,transform .3s}
+.rail span.on{opacity:1;transform:translateX(-4px);color:var(--gold)}
+
+/* Inhalte danach */
+section{padding:clamp(90px,14vh,160px) clamp(20px,4vw,56px)}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:14px}
+.eyebrow::before{content:"";width:48px;height:1px;background:var(--gold)}
+.big{font-family:var(--serif);font-weight:400;font-size:clamp(40px,6.4vw,104px);line-height:.98;letter-spacing:-.02em;text-transform:uppercase;margin-top:24px}
+.big em{font-style:italic;text-transform:none;color:var(--gold)}
+.lede{max-width:520px;font-size:17px;line-height:1.65;color:#4c5366;margin-top:28px}
+
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,28px);margin-top:clamp(48px,8vh,90px)}
+.card{position:relative}
+.card .ph{aspect-ratio:4/5;border-radius:18px;overflow:hidden;background:var(--sand)}
+.card .ph img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.card:hover .ph img{transform:scale(1.02)}
+.card .meta{display:flex;justify-content:space-between;align-items:baseline;margin-top:18px;gap:12px}
+.card h3{font-family:var(--serif);font-weight:400;font-size:clamp(24px,2.2vw,32px)}
+.card .n{font-size:12px;font-weight:600;color:var(--gold);letter-spacing:.12em}
+.card p{font-size:14px;color:#5b6273;margin-top:6px;line-height:1.5}
+
+.team{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(28px,5vw,80px);align-items:center;background:var(--navy);color:#fff}
+.team .big{color:#fff}
+.team .lede{color:rgba(255,255,255,.72)}
+.team .ph{border-radius:20px;overflow:hidden;aspect-ratio:16/10}
+.team .ph img{width:100%;height:100%;object-fit:cover;object-position:60% 50%}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 26px;border-radius:999px;font-size:14px;font-weight:600;background:var(--gold);color:var(--deep);transition:transform .3s}
+.btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35)}
+.btn:hover{transform:translateY(-2px)}
+
+footer{padding:28px clamp(20px,4vw,56px);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px;color:#7b8191;background:var(--creme)}
+
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1s,transform 1s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.cards .card:nth-child(2){transition-delay:.12s}.cards .card:nth-child(3){transition-delay:.24s}
+
+@media (max-width:820px){
+  .intro .hint{display:none}
+  .hd img{height:28px}
+  .hd .cta{padding:8px 14px;font-size:12px}
+  .intro .row{flex-direction:column;align-items:flex-start}
+  .ch.right{text-align:left}.ch.right h2,.ch.right p{margin-left:0}.ch.right .no{justify-content:flex-start}
+  .cards{grid-template-columns:1fr}
+  .card .ph{aspect-ratio:4/3}
+  .team{grid-template-columns:1fr}
+  .rail{display:none}
+}
+@media (prefers-reduced-motion:reduce){.rv{transition:none;opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header class="hd" id="hd">
+  <a href="../"><img src="../assets/old/2021/03/Interpres-4c-quer-Webseite.png" alt="Interpres GmbH"></a>
+  <a class="cta" href="tel:+4939158242152">Gespräch vereinbaren</a>
+</header>
+
+<div class="stage" id="stage">
+  <div class="sticky">
+    <canvas id="cv"></canvas>
+
+    <div class="intro" id="intro">
+      <h1>Aus Alt<br>wird <em>Zuhause.</em></h1>
+      <div class="row">
+        <span>Interpres GmbH · Projektentwicklung aus Magdeburg</span>
+        <span class="hint"><i></i>Scrollen</span>
+      </div>
+    </div>
+
+    <span class="tag l" id="tagA">Vorher</span>
+    <span class="tag r" id="tagB">Nachher</span>
+
+    <div class="ch" data-a=".15" data-b=".29"><div class="no">01 · Der Bestand</div><h2>Was andere abreißen,</h2><p>Leerstand, kaputte Fenster, ein Gerüst, das seit Jahren steht. Genau hier fangen wir an.</p></div>
+    <div class="ch right" data-a=".33" data-b=".47"><div class="no">02 · Die Vision</div><h2>sehen wir als Anfang.</h2><p>Gleiche Fassade, neues Leben. Wir planen jedes Detail, bevor der erste Stein bewegt wird.</p></div>
+    <div class="ch" data-a=".51" data-b=".63"><div class="no">03 · Der Bau</div><h2>Saniert bis ins Detail.</h2><p>Vom Dach bis zum Keller. Mit Partnern aus der Region und einem Team, das jede Baustelle selbst begleitet.</p></div>
+    <div class="ch right" data-a=".67" data-b=".79"><div class="no">04 · Übergabe</div><h2>Fertig. Geprüft.</h2><p>Termingerecht übergeben und bereit für die Vermietung.</p></div>
+    <div class="ch" data-a=".84" data-b="1.1"><div class="no">05 · Zuhause</div><h2>Bezugsfertig.</h2><p>Wohnungen, in denen Menschen gern leben und die für Sie als Anleger langfristig funktionieren.</p></div>
+
+    <div class="rail" id="rail"><span>01</span><span>02</span><span>03</span><span>04</span><span>05</span></div>
+  </div>
+</div>
+
+<section>
+  <div class="eyebrow rv">Aktuelle Projekte</div>
+  <h2 class="big rv">Drei Projekte,<br>die gerade <em>entstehen.</em></h2>
+  <div class="cards">
+    <a class="card rv" href="../#projekte"><div class="ph"><img src="img/c1.jpg" alt="Smart Living Magdeburg" loading="lazy"></div><div class="meta"><h3>Smart Living</h3><span class="n">01</span></div><p>Möblierte Apartments, Magdeburg</p></a>
+    <a class="card rv" href="../#projekte"><div class="ph"><img src="img/c2.jpg" alt="urbanunits" loading="lazy"></div><div class="meta"><h3>urbanunits</h3><span class="n">02</span></div><p>Neubau mit Dachgärten</p></a>
+    <a class="card rv" href="../#projekte"><div class="ph"><img src="img/c3.jpg" alt="Tuchfabrik" loading="lazy"></div><div class="meta"><h3>Tuchfabrik</h3><span class="n">03</span></div><p>Denkmal, Kernsanierung</p></a>
+  </div>
+</section>
+
+<section class="team">
+  <div>
+    <div class="eyebrow rv">Wer dahinter steht</div>
+    <h2 class="big rv">Gebaut von<br>Menschen aus <em>Magdeburg.</em></h2>
+    <p class="lede rv">Seit über 20 Jahren entwickeln wir Wohnungen in Mitteldeutschland. Persönlich, nachvollziehbar und mit einem festen Ansprechpartner von der ersten Frage bis zur Übergabe.</p>
+    <div class="btns rv"><a class="btn" href="tel:+4939158242152">0391 58242152 anrufen</a><a class="btn ghost" href="../#kontakt">Rückruf anfordern</a></div>
+  </div>
+  <div class="ph rv"><img src="img/team.jpg" alt="Das Interpres Team" loading="lazy"></div>
+</section>
+
+<footer><span>© Interpres GmbH · Magdeburg</span><span>Testseite, nicht öffentlich verlinkt</span></footer>
+
+<script>
+(()=>{
+const SRC={alt:'img/alt.jpg',neu:'img/neu.jpg',bau:'img/bau.jpg',fertig:'img/fertig.jpg',innen:'img/innen.jpg'};
+const IMG={};let loaded=0;
+for(const k in SRC){const i=new Image();i.decoding='async';i.src=SRC[k];i.onload=()=>{loaded++;draw(true)};IMG[k]=i}
+
+const cv=document.getElementById('cv'),cx=cv.getContext('2d');
+const stage=document.getElementById('stage'),intro=document.getElementById('intro'),hd=document.getElementById('hd');
+const chs=[...document.querySelectorAll('.ch')],rail=document.getElementById('rail'),railS=[...rail.children];
+const tagA=document.getElementById('tagA'),tagB=document.getElementById('tagB');
+let W=0,H=0,DPR=1;
+function size(){DPR=Math.min(window.devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0);draw(true)}
+
+const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const seg=(p,a,b)=>cl((p-a)/(b-a));
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const lerp=(a,b,t)=>a+(b-a)*t;
+
+// Bild "cover" in ein Rechteck zeichnen, mit Zoom und Fokuspunkt
+function img(k,x,y,w,h,zoom=1,fx=.5,fy=.5,alpha=1){
+  const i=IMG[k];if(!i||!i.complete||!i.naturalWidth)return;
+  const s=Math.max(w/i.naturalWidth,h/i.naturalHeight)*zoom;
+  const dw=i.naturalWidth*s,dh=i.naturalHeight*s;
+  cx.globalAlpha=alpha;
+  cx.drawImage(i,x+(w-dw)*fx,y+(h-dh)*fy,dw,dh);
+  cx.globalAlpha=1;
+}
+function rr(x,y,w,h,r){cx.beginPath();cx.moveTo(x+r,y);cx.arcTo(x+w,y,x+w,y+h,r);cx.arcTo(x+w,y+h,x,y+h,r);cx.arcTo(x,y+h,x,y,r);cx.arcTo(x,y,x+w,y,r);cx.closePath()}
+
+let target=0,cur=0,last=-1;
+function progress(){const r=stage.getBoundingClientRect();return cl(-r.top/(r.height-innerHeight))}
+
+function draw(force){
+  const p=cur;if(!force&&Math.abs(p-last)<.00005)return;last=p;
+  cx.fillStyle='#FAF8F3';cx.fillRect(0,0,W,H);
+
+  // Fenster: klein (Intro) -> Vollbild
+  const mob=W<820;
+  const g=ease(seg(p,.02,.15));
+  const ix=mob?20:W*.56, iy=mob?H*.44:H*.24, iw=mob?W-40:W*.44-56, ih=mob?H*.34:H*.58;
+  const x=lerp(ix,0,g),y=lerp(iy,0,g),w=lerp(iw,W,g),h=lerp(ih,H,g),r=lerp(22,0,g);
+  cx.save();rr(x,y,w,h,r);cx.clip();
+
+  // Kapitel-Logik
+  const z=1.04+.12*seg(p,0,.33); // langsamer Zoom auf den Bestand
+  if(p<.47){
+    img('alt',x,y,w,h,z,.5,.45);
+    const wp=ease(seg(p,.31,.45)); // Vorher/Nachher-Wischen
+    if(wp>0){
+      const lx=x+w*wp;
+      cx.save();cx.beginPath();cx.rect(x,y,lx-x,h);cx.clip();img('neu',x,y,w,h,1.04+.04*seg(p,.31,.6),.5,.45);cx.restore();
+      if(wp<1){cx.fillStyle='#C9A46A';cx.fillRect(lx-1,y,2,h)}
+    }
+  }else if(p<.65){
+    img('neu',x,y,w,h,1.04+.04*seg(p,.31,.6),.5,.45);
+    const f=ease(seg(p,.47,.53));
+    img('bau',x,y,w,h,1.02+.14*seg(p,.47,.67),.5,.5,f);
+  }else if(p<.82){
+    img('bau',x,y,w,h,1.02+.14*seg(p,.47,.67),.5,.5);
+    const wp=ease(seg(p,.65,.75));
+    if(wp>0){
+      const ly=y+h*(1-wp); // von unten nach oben "aufbauen"
+      cx.save();cx.beginPath();cx.rect(x,ly,w,y+h-ly);cx.clip();img('fertig',x,y,w,h,1.04,.5,.5);cx.restore();
+      if(wp<1){cx.fillStyle='#C9A46A';cx.fillRect(x,ly-1,w,2)}
+    }
+  }else{
+    img('fertig',x,y,w,h,1.04,.5,.5);
+    const f=ease(seg(p,.8,.86));
+    img('innen',x,y,w,h,1.14-.1*seg(p,.8,1),.5,.5,f);
+  }
+
+  // Abdunkeln für Lesbarkeit (nur im Vollbild)
+  if(g>0){
+    const gr=cx.createLinearGradient(0,y,0,y+h);
+    gr.addColorStop(0,`rgba(14,20,36,${.35*g})`);gr.addColorStop(.45,`rgba(14,20,36,${.05*g})`);gr.addColorStop(1,`rgba(14,20,36,${.62*g})`);
+    cx.fillStyle=gr;cx.fillRect(x,y,w,h);
+  }
+  cx.restore();
+
+  // Intro-Text
+  const io=1-seg(p,.03,.1);
+  intro.style.opacity=io;intro.style.transform=`translateY(${-40*(1-io)}px)`;
+  const past=stage.getBoundingClientRect().bottom<70;hd.classList.toggle('on-img',g>.6&&!past);hd.classList.toggle('solid',past);
+
+  // Kapiteltexte
+  let act=-1;
+  chs.forEach((c,i)=>{
+    const a=+c.dataset.a,b=+c.dataset.b;
+    const t=Math.min(seg(p,a,a+.03),1-seg(p,b-.03,b));
+    c.style.opacity=t;c.style.transform=`translateY(${(1-t)*30}px)`;
+    if(p>=a&&p<b)act=i;
+  });
+  railS.forEach((s,i)=>s.classList.toggle('on',i===act));
+  rail.style.opacity=g>.9?1:0;
+
+  // Vorher/Nachher-Schilder
+  const tv=seg(p,.3,.32)*(1-seg(p,.46,.48));
+  tagA.style.opacity=tv*(1-seg(p,.42,.45));tagB.style.opacity=tv*seg(p,.34,.37);
+}
+
+function loop(){
+  target=progress();
+  cur+= (target-cur)*.12;
+  if(Math.abs(target-cur)<.0002)cur=target;
+  draw(false);
+  requestAnimationFrame(loop);
+}
+addEventListener('resize',size);
+size();cur=target=progress();draw(true);loop();
+
+// Einblenden der Inhalte danach
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+})();
+</script>
+</body>
+</html>
