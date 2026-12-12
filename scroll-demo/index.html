@@ -87,6 +87,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 
 section{position:relative;padding:clamp(110px,18vh,200px) var(--pad)}
 .manifest p{font-family:var(--serif);font-size:clamp(30px,4.4vw,72px);line-height:1.12;letter-spacing:-.015em;max-width:20ch}
+.manifest{border-top:1px solid rgba(24,34,59,.14);margin:0 var(--pad);padding-left:0;padding-right:0}
 .manifest p .mw{opacity:.14}
 .manifest p em{font-style:italic;color:var(--gold)}
 .manifest .eyeb{margin-bottom:56px}
@@ -98,8 +99,7 @@ section{position:relative;padding:clamp(110px,18vh,200px) var(--pad)}
 .stat .v sup{font-size:.4em;color:var(--gold);vertical-align:top;margin-left:4px}
 .stat .l{margin-top:14px;font-size:14px;color:var(--mut);max-width:240px;line-height:1.5}
 
-.pj{padding-top:0}
-.pj .head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;border-top:1px solid rgba(24,34,59,.14);padding-top:clamp(90px,14vh,150px)}
+.pj .head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px}
 .pj h2{font-family:var(--serif);font-weight:400;font-size:clamp(42px,6vw,100px);line-height:.96;letter-spacing:-.025em;margin-top:24px}
 .pj h2 em{font-style:italic;color:var(--gold)}
 .pj .head>p{max-width:320px;font-size:15px;line-height:1.65;color:var(--mut)}
@@ -209,17 +209,6 @@ footer .legal{display:flex;justify-content:space-between;font-size:12px;border-t
   </div>
 </div>
 
-<section class="manifest" id="ansatz">
-  <div class="eyeb">Unser Ansatz</div>
-  <p id="mf">Wir kaufen, was andere übersehen. Wir planen, sanieren und bauen selbst. Und am Ende steht ein Haus, in dem Menschen <em>gern wohnen</em> und das für Anleger über Jahre <em>funktioniert.</em></p>
-</section>
-
-<section class="stats">
-  <div class="stat"><div class="v"><span class="cnum" data-to="20">0</span><sup>+</sup></div><div class="l">Jahre Erfahrung in der Projektentwicklung</div></div>
-  <div class="stat"><div class="v"><span class="cnum" data-to="3">0</span></div><div class="l">Projekte aktuell in Umsetzung in Magdeburg</div></div>
-  <div class="stat"><div class="v"><span class="cnum" data-to="1">0</span></div><div class="l">fester Ansprechpartner von der ersten Frage bis zur Übergabe</div></div>
-</section>
-
 <section class="pj" id="projekte">
   <div class="head">
     <div><div class="eyeb">Aktuelle Projekte</div>
@@ -232,6 +221,19 @@ footer .legal{display:flex;justify-content:space-between;font-size:12px;border-t
     <a class="card" href="../#projekte"><div class="ph"><img src="img/c3.jpg" alt="Tuchfabrik" loading="lazy"><span class="lbl">In Umsetzung</span></div><div class="meta"><h3>Tuchfabrik</h3><span class="n">03</span></div><p>Denkmal mit Kernsanierung</p></a>
   </div>
 </section>
+
+<section class="manifest" id="ansatz">
+  <div class="eyeb">Unser Ansatz</div>
+  <p id="mf">Wir kaufen, was andere übersehen. Wir planen, sanieren und bauen selbst. Und am Ende steht ein Haus, in dem Menschen <em>gern wohnen</em> und das für Anleger über Jahre <em>funktioniert.</em></p>
+</section>
+
+<section class="stats">
+  <div class="stat"><div class="v"><span class="cnum" data-to="20">0</span><sup>+</sup></div><div class="l">Jahre Erfahrung in der Projektentwicklung</div></div>
+  <div class="stat"><div class="v"><span class="cnum" data-to="3">0</span></div><div class="l">Projekte aktuell in Umsetzung in Magdeburg</div></div>
+  <div class="stat"><div class="v"><span class="cnum" data-to="1">0</span></div><div class="l">fester Ansprechpartner von der ersten Frage bis zur Übergabe</div></div>
+</section>
+
+
 
 <section class="team" id="team">
   <div>
@@ -371,7 +373,7 @@ function draw(){
 
   const io=1-seg(p,.02,.08);
   introEl.style.opacity=io;introEl.style.transform=`translateY(${-60*(1-io)}px)`;
-  if(!hd.classList.contains('solid'))hd.classList.toggle('dark',g>.55&&p<.97);
+  if(!hd.classList.contains('solid'))hd.classList.toggle('dark',g>.55&&$('.sticky').getBoundingClientRect().bottom-(mob?14:36)*gEnd>70);
 }
 
 /* Kapiteltexte */
